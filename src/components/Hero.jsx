@@ -1,3 +1,5 @@
+import logo from '../assets/logo-ecukey.svg';
+
 const Hero = () => {
   return (
     <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
@@ -29,6 +31,15 @@ const Hero = () => {
           </div>
         </div>
         
+        <div className="hidden md:flex items-center justify-center relative">
+          <div className="relative z-10 transform hover:scale-105 transition-transform duration-500">
+            <img 
+              alt="Ecu Key Murcia Logo" 
+              className="w-full h-auto max-w-md drop-shadow-[0_35px_35px_rgba(242,13,13,0.3)]" 
+              src={logo}
+            />
+          </div>
+        </div>
       </div>
       
       <div className="absolute bottom-0 right-0 w-1/3 h-1 bg-primary transform -skew-x-12 translate-y-1/2 opacity-50"></div>
