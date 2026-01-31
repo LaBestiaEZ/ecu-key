@@ -1,0 +1,21 @@
+const ServiciosCTA = () => {
+  return (
+    <section className="py-20 px-6 bg-primary">
+      <div className="max-w-[1200px] mx-auto text-center">
+        <h2 className="text-3xl md:text-5xl font-black italic uppercase tracking-tighter mb-8 text-white">
+          ¿Listo para elevar el rendimiento de tu vehículo?
+        </h2>
+        <div className="flex flex-col sm:flex-row gap-6 justify-center">
+          <button className="bg-black hover:bg-zinc-900 text-white px-12 py-5 rounded font-black text-lg uppercase tracking-widest transition-all shadow-2xl">
+            Reserva tu Cita
+          </button>
+          <button className="border-2 border-white hover:bg-white hover:text-primary text-white px-12 py-5 rounded font-black text-lg uppercase tracking-widest transition-all">
+            Ver Galería
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default ServiciosCTA;

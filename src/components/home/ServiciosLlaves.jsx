@@ -21,10 +21,10 @@ const ServiciosLlaves = () => {
     <section className="py-24 px-6 bg-[#0a0a0a]" id="servicios">
       <div className="max-w-[1200px] mx-auto">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tighter italic mb-4">
+          <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tighter italic mb-4 break-words">
             Copiado de <span className="text-primary">Llaves</span>
           </h2>
-          <p className="text-slate-400 text-lg max-w-2xl mx-auto">
+          <p className="text-slate-400 text-base md:text-lg max-w-2xl mx-auto break-words px-4">
             Duplicados profesionales al instante. Recuperamos y programamos llaves para todas las marcas del mercado.
           </p>
         </div>
@@ -37,8 +37,8 @@ const ServiciosLlaves = () => {
                   {servicio.icon}
                 </span>
               </div>
-              <h3 className="text-xl font-bold uppercase mb-3">{servicio.titulo}</h3>
-              <p className="text-slate-500 text-sm">{servicio.descripcion}</p>
+              <h3 className="text-xl font-bold uppercase mb-3 break-words">{servicio.titulo}</h3>
+              <p className="text-slate-500 text-sm break-words">{servicio.descripcion}</p>
             </div>
           ))}
         </div>

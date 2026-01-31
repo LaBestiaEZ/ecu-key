@@ -1,7 +1,7 @@
-import Hero from '../components/Hero';
-import ServiciosLlaves from '../components/ServiciosLlaves';
-import Reprogramacion from '../components/Reprogramacion';
-import PorQueElegir from '../components/PorQueElegir';
+import Hero from '../components/home/Hero';
+import ServiciosLlaves from '../components/home/ServiciosLlaves';
+import Reprogramacion from '../components/home/Reprogramacion';
+import PorQueElegir from '../components/home/PorQueElegir';
 
 const Home = () => {
   return (

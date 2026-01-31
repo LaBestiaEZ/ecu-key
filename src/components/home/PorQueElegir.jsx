@@ -24,10 +24,10 @@ const PorQueElegir = () => {
       <div className="max-w-[1200px] mx-auto relative z-10">
         <div className="grid md:grid-cols-2 gap-16 items-center">
           <div className="space-y-8">
-            <h2 className="text-4xl md:text-5xl font-black italic uppercase tracking-tighter leading-none">
+            <h2 className="text-3xl md:text-5xl font-black italic uppercase tracking-tighter leading-none break-words">
               ¿Por qué confiar en <span className="text-primary">Ecu Key</span> Murcia?
             </h2>
-            <p className="text-slate-400 text-lg">
+            <p className="text-slate-400 text-base md:text-lg break-words">
               Combinamos años de experiencia especializada en automoción con el hardware de programación más reciente para ofrecer resultados excepcionales.
             </p>
             
@@ -38,8 +38,8 @@ const PorQueElegir = () => {
                     {razon.icon}
                   </span>
                   <div>
-                    <h4 className="font-bold text-lg uppercase tracking-tight">{razon.titulo}</h4>
-                    <p className="text-slate-500">{razon.descripcion}</p>
+                    <h4 className="font-bold text-lg uppercase tracking-tight break-words">{razon.titulo}</h4>
+                    <p className="text-slate-500 break-words">{razon.descripcion}</p>
                   </div>
                 </li>
               ))}

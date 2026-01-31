@@ -1,4 +1,4 @@
-import logo from '../assets/logo-ecukey.svg';
+import logo from '../../assets/logo-ecukey.svg';
 
 const Hero = () => {
   return (
@@ -15,10 +15,10 @@ const Hero = () => {
           <div className="inline-block bg-primary px-3 py-1 rounded text-[10px] font-black uppercase tracking-[0.3em] mb-4">
             Especialista en Rendimiento en Murcia
           </div>
-          <h1 className="text-5xl md:text-7xl font-black italic uppercase tracking-tighter leading-[0.9] text-white">
+          <h1 className="text-4xl md:text-7xl font-black italic uppercase tracking-tighter leading-[0.9] text-white break-words">
             Seguridad &amp; <span className="text-primary">Potencia</span> de Élite
           </h1>
-          <p className="text-lg md:text-xl text-slate-300 font-light max-w-xl leading-relaxed mx-auto md:mx-0">
+          <p className="text-base md:text-xl text-slate-300 font-light max-w-xl leading-relaxed mx-auto md:mx-0 break-words">
             Cerrajería automotriz profesional y especialistas en reprogramación de centralitas. Duplicado de llaves inteligentes con tecnología de concesionario.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 pt-6 justify-center md:justify-start">
@@ -33,11 +33,7 @@ const Hero = () => {
         
         <div className="hidden md:flex items-center justify-center relative">
           <div className="relative z-10 transform hover:scale-105 transition-transform duration-500">
-            <img 
-              alt="Ecu Key Murcia Logo" 
-              className="w-full h-auto max-w-md drop-shadow-[0_35px_35px_rgba(242,13,13,0.3)]" 
-              src={logo}
-            />
+            
           </div>
         </div>
       </div>

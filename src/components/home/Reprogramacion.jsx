@@ -20,12 +20,12 @@ const Reprogramacion = () => {
   return (
     <section className="py-24 px-6 bg-background-dark" id="reprogramacion">
       <div className="max-w-[1200px] mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 border-l-4 border-primary pl-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 border-l-4 border-primary pl-4 md:pl-8">
           <div>
-            <h2 className="text-4xl font-black uppercase tracking-tighter italic">
+            <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tighter italic break-words">
               Reprogramación <span className="text-primary">&amp; Electrónica</span>
             </h2>
-            <p className="text-slate-400 mt-2 text-lg">
+            <p className="text-slate-400 mt-2 text-base md:text-lg break-words">
               Optimización avanzada para el rendimiento de tu motor.
             </p>
           </div>

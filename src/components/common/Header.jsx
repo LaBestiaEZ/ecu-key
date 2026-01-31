@@ -1,0 +1,112 @@
+import { Link, useLocation } from 'react-router-dom';
+import { useState } from 'react';
+import logo from '../../assets/logo.svg';
+
+const Header = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const location = useLocation();
+
+  const toggleMenu = () => {
+    setIsMenuOpen(!isMenuOpen);
+  };
+
+  const closeMenu = () => {
+    setIsMenuOpen(false);
+  };
+
+  const handleHomeClick = (e) => {
+    if (location.pathname === '/') {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    closeMenu();
+  };
+
+  return (
+    <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-background-dark/80 backdrop-blur-md px-6 md:px-20 py-4">
+      <div className="max-w-[1200px] mx-auto flex items-center justify-between">
+        <Link to="/" className="flex items-center gap-3">
+          <div className="size-12 text-primary">
+            <img src={logo} alt="Ecu Key Murcia Logo" className="w-full h-full" />
+          </div>
+          <h1 className="text-xl font-black uppercase tracking-tighter italic">
+            Ecu Key <span className="text-primary">Murcia</span>
+          </h1>
+        </Link>
+        
+        <nav className="hidden md:flex items-center gap-10">
+          <Link 
+            className="text-sm font-bold uppercase tracking-widest hover:text-primary transition-colors" 
+            to="/"
+            onClick={handleHomeClick}
+          >
+            Inicio
+          </Link>
+          <Link className="text-sm font-bold uppercase tracking-widest hover:text-primary transition-colors" to="/servicios">
+            Servicios
+          </Link>
+          <Link className="text-sm font-bold uppercase tracking-widest hover:text-primary transition-colors" to="/citas">
+            Citas
+          </Link>
+          <Link className="text-sm font-bold uppercase tracking-widest hover:text-primary transition-colors" to="/contacto">
+            Contacto
+          </Link>
+          
+        </nav>
+        
+        <button 
+          className="md:hidden"
+          onClick={toggleMenu}
+          aria-label="Toggle menu"
+        >
+          <span className="material-symbols-outlined text-3xl">
+            {isMenuOpen ? 'close' : 'menu'}
+          </span>
+        </button>
+      </div>
+
+      {/* Mobile Menu */}
+      <nav className={`
+        md:hidden 
+        absolute left-0 right-0 top-full
+        bg-background-dark/95 backdrop-blur-md
+        border-b border-white/10
+        transition-all duration-300 ease-in-out
+        ${isMenuOpen ? 'max-h-64 opacity-100' : 'max-h-0 opacity-0 overflow-hidden'}
+      `}>
+        <div className="flex flex-col gap-4 px-6 py-6">
+          <Link 
+            className="text-sm font-bold uppercase tracking-widest hover:text-primary transition-colors" 
+            to="/"
+            onClick={handleHomeClick}
+          >
+            Inicio
+          </Link>
+          <Link 
+            className="text-sm font-bold uppercase tracking-widest hover:text-primary transition-colors" 
+            to="/servicios"
+            onClick={closeMenu}
+          >
+            Servicios
+          </Link>
+          <Link 
+            className="text-sm font-bold uppercase tracking-widest hover:text-primary transition-colors" 
+            to="/citas"
+            onClick={closeMenu}
+          >
+            Citas
+          </Link>
+          <Link 
+            className="text-sm font-bold uppercase tracking-widest hover:text-primary transition-colors" 
+            to="/contacto"
+            onClick={closeMenu}
+          >
+            Contacto
+          </Link>
+        </div>
+      </nav>
+    </header>
+  );
+};
+
+export default Header;
