@@ -5,6 +5,9 @@ import Home from './pages/Home';
 import Citas from './pages/Citas';
 import Contacto from './pages/Contacto';
 import Servicios from './pages/Servicios';
+import Reprogramacion from './pages/Reprogramacion';
+import AumentoPotencia from './pages/AumentoPotencia';
+import SistemasContaminacion from './pages/SistemasContaminacion';
 
 function App() {
   return (
@@ -14,6 +17,9 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/servicios" element={<Servicios />} />
+          <Route path="/servicios/reprogramacion-llaves" element={<Reprogramacion />} />
+          <Route path="/servicios/aumento-potencia" element={<AumentoPotencia />} />
+          <Route path="/servicios/sistemas-contaminacion" element={<SistemasContaminacion />} />
           <Route path="/citas" element={<Citas />} />
           <Route path="/contacto" element={<Contacto />} />
         </Routes>

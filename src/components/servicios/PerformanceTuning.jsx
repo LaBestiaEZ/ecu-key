@@ -44,10 +44,21 @@ const PerformanceTuning = () => {
                 </p>
               </div>
             </div>
-            <button className="bg-primary hover:bg-red-700 text-white px-10 py-5 rounded font-black text-base uppercase tracking-widest transition-all shadow-2xl shadow-primary/40 flex items-center justify-center gap-3">
-              Reserva tu Cita
-              <span className="material-symbols-outlined">bolt</span>
-            </button>
+            <div className="flex gap-4">
+              <a 
+                href="/servicios/aumento-potencia" 
+                className="bg-primary hover:bg-red-700 text-white px-10 py-5 rounded font-black text-base uppercase tracking-widest transition-all shadow-2xl shadow-primary/40 flex items-center justify-center gap-3"
+              >
+                Ver Más Info
+                <span className="material-symbols-outlined">bolt</span>
+              </a>
+              <a 
+                href="/citas" 
+                className="border border-primary text-primary hover:bg-primary hover:text-white px-10 py-5 rounded font-black text-base uppercase tracking-widest transition-all flex items-center justify-center gap-3"
+              >
+                Reserva tu Cita
+              </a>
+            </div>
           </div>
 
           <div className="bg-black/50 backdrop-blur-md border border-white/10 p-8 rounded-3xl relative overflow-hidden group">

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OG Image - Ecu Key Murcia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #1a1a1a;
+            padding: 40px;
+            font-family: 'Lexend', sans-serif;
+            overflow-x: auto;
+        }
+        
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* IMPORTANTE: Esta es la imagen que debes capturar */
+        .og-image {
+            min-width: 1200px;
+            max-width: 1200px;
+            width: 1200px;
+            min-height: 630px;
+            max-height: 630px;
+            height: 630px;
+            flex-shrink: 0;
+            /* Patrón de carbono igual que la página */
+            background-color: #121212;
+            background-image: 
+                linear-gradient(45deg, #161616 25%, transparent 25%), 
+                linear-gradient(-45deg, #161616 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, #161616 75%), 
+                linear-gradient(-45deg, transparent 75%, #161616 75%);
+            background-size: 4px 4px;
+            background-position: 0 0, 0 2px, 2px -2px, -2px 0px;
+            border: 3px solid #F20D0D;
+            border-radius: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Gradiente oscuro sobre el patrón */
+        .og-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0,0,0,0.2) 0%, rgba(18,18,18,0.4) 50%, rgba(0,0,0,0.2) 100%);
+            pointer-events: none;
+        }
+        
+        .content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: white;
+        }
+        
+        .logo {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 40px;
+            filter: drop-shadow(0 10px 30px rgba(242, 13, 13, 0.5));
+        }
+        
+        h1 {
+            font-family: 'Lexend', sans-serif;
+            font-size: 72px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -3px;
+            margin-bottom: 20px;
+            font-style: italic;
+            line-height: 1;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.8);
+        }
+        
+        .highlight {
+            color: #F20D0D;
+            text-shadow: 0 5px 15px rgba(242, 13, 13, 0.3);
+        }
+        
+        .subtitle {
+            font-family: 'Lexend', sans-serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: #cccccc;
+            margin-bottom: 40px;
+            letter-spacing: 0.5px;
+        }
+        
+        .services {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            margin-bottom: 35px;
+        }
+        
+        .service {
+            font-family: 'Lexend', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: white;
+            /* Estilo Card con borde rojo primary */
+            background: #1a1a1a;
+            padding: 14px 24px;
+            border-radius: 24px;
+            border: 2px solid #F20D0D;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 8px 16px rgba(242, 13, 13, 0.3);
+        }
+        
+        .contact-info {
+            display: flex;
+            gap: 50px;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Lexend', sans-serif;
+            font-size: 24px;
+            color: white;
+            font-weight: 700;
+        }
+        
+        .contact-item .material-symbols-outlined {
+            color: #F20D0D;
+            font-size: 32px;
+        }
+        
+        /* Decoración */
+        .corner {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border: 3px solid #F20D0D;
+        }
+        
+        .corner.top-left {
+            top: 20px;
+            left: 20px;
+            border-right: none;
+            border-bottom: none;
+        }
+        
+        .corner.top-right {
+            top: 20px;
+            right: 20px;
+            border-left: none;
+            border-bottom: none;
+        }
+        
+        .corner.bottom-left {
+            bottom: 20px;
+            left: 20px;
+            border-right: none;
+            border-top: none;
+        }
+        
+        .corner.bottom-right {
+            bottom: 20px;
+            right: 20px;
+            border-left: none;
+            border-top: none;
+        }
+        
+        .instructions {
+            color: white;
+            text-align: center;
+            margin-top: 30px;
+            font-family: 'Lexend', sans-serif;
+            background: rgba(242, 13, 13, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #F20D0D;
+            max-width: 1200px;
+        }
+        
+        .instructions h2 {
+            color: #F20D0D;
+            margin-bottom: 15px;
+        }
+        
+        .instructions ol {
+            text-align: left;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+        
+        .instructions li {
+            margin-bottom: 10px;
+        }
+        
+        .instructions code {
+            background: #000;
+            padding: 2px 8px;
+            border-radius: 3px;
+            color: #F20D0D;
+        }
+    </style>
+</head>
+<body>
+    <!-- ESTA ES LA IMAGEN QUE DEBES CAPTURAR -->
+    <div class="og-image">
+        <div class="corner top-left"></div>
+        <div class="corner top-right"></div>
+        <div class="corner bottom-left"></div>
+        <div class="corner bottom-right"></div>
+        
+        <div class="content">
+            <img src="logo.svg" alt="Ecu Key Logo" class="logo">
+            
+            <h1>ECU KEY <span class="highlight">MURCIA</span></h1>
+            
+            <p class="subtitle">Especialistas en Reprogramaciones ECU y Llaves</p>
+            
+            <div class="services">
+                <div class="service">AUMENTO DE POTENCIA</div>
+                <div class="service">SISTEMAS CONTAMINACIÓN</div>
+                <div class="service">LLAVES</div>
+            </div>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span class="material-symbols-outlined">location_on</span>
+                    <span>MURCIA</span>
+                </div>
+                <div class="contact-item">
+                    <span class="material-symbols-outlined">call</span>
+                    <span>611 437 552</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="instructions">
+        <h2>📸 INSTRUCCIONES PARA CAPTURAR</h2>
+        <ol>
+            <li>Abre esta página en <strong>Chrome o Edge</strong></li>
+            <li>Presiona <code>F12</code> para abrir las DevTools</li>
+            <li>Presiona <code>Ctrl + Shift + P</code> (Windows) o <code>Cmd + Shift + P</code> (Mac)</li>
+            <li>Escribe <strong>"Capture node screenshot"</strong> y selecciónalo</li>
+            <li>Haz clic en el cuadro con borde rojo (la imagen de arriba)</li>
+            <li>Se descargará automáticamente como <code>og-image.png</code></li>
+            <li>Renombra a <code>og-image.jpg</code> y guárdalo en la carpeta <code>/public/</code></li>
+        </ol>
+        <p style="margin-top: 15px; color: #F20D0D; font-weight: bold;">
+            ✨ ALTERNATIVA: Usa una extensión de Chrome como "GoFullPage" o haz captura manual y recorta a 1200x630px
+        </p>
+    </div>
+</body>
+</html>

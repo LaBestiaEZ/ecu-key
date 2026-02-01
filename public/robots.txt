@@ -1,0 +1,10 @@
+# https://www.robotstxt.org/robotstxt.html
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# Sitemap
+Sitemap: https://ecu-key.es/sitemap.xml
+
+# Crawl-delay for polite bots
+Crawl-delay: 0

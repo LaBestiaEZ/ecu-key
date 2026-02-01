@@ -58,12 +58,15 @@ const CerrajeriaTecnica = () => {
                 <p className="text-slate-600 text-sm leading-relaxed mb-6">
                   {servicio.descripcion}
                 </p>
-                <button className="text-primary font-black text-xs uppercase tracking-widest flex items-center gap-2 group/btn">
+                <a 
+                  href={index === 0 ? '/servicios/reprogramacion-llaves' : '/servicios'} 
+                  className="text-primary font-black text-xs uppercase tracking-widest flex items-center gap-2 group/btn"
+                >
                   Saber más{' '}
                   <span className="material-symbols-outlined text-sm group-hover/btn:translate-x-1 transition-transform">
                     arrow_forward
                   </span>
-                </button>
+                </a>
               </div>
             </div>
           ))}

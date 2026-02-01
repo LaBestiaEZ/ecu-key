@@ -1,10 +1,18 @@
 import ContactoHero from '../components/contacto/ContactoHero';
 import ContactoForm from '../components/contacto/ContactoForm';
 import ContactoInfo from '../components/contacto/ContactoInfo';
+import SEO from '../components/common/SEO';
 
 const Contacto = () => {
   return (
-    <div className="relative flex min-h-screen flex-col overflow-x-hidden carbon-pattern">
+    <>
+      <SEO 
+        title="Contacto - Reprogramaciones ECU y Llaves 24/7 | Ecu Key Murcia"
+        description="Contáctanos para servicios de reprogramación ECU y llaves en Murcia. Atención telefónica 24/7, WhatsApp, email. Respuesta rápida y profesional. Estamos aquí para ayudarte."
+        keywords="contacto repro ECU Murcia, teléfono chip tuning, WhatsApp programación llaves, atención 24 horas Murcia"
+        canonical="https://ecu-key.es/contacto"
+      />
+      <div className="relative flex min-h-screen flex-col overflow-x-hidden carbon-pattern">
       <main className="flex-1">
         <ContactoHero />
         
@@ -16,6 +24,7 @@ const Contacto = () => {
         </section>
       </main>
     </div>
+    </>
   );
 };
 
