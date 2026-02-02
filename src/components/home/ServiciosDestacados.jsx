@@ -18,7 +18,7 @@ const ServiciosDestacados = () => {
     },
     {
       title: "Sistemas Anti-Contaminación",
-      description: "Soluciones DPF, EGR, AdBlue y catalizador. Elimina averías recurrentes y mejora el rendimiento.",
+      description: "Soluciones anticontaminación para vehículos de competición. Optimización y mejora del rendimiento.",
       icon: "eco",
       link: "/servicios/sistemas-contaminacion",
       color: "from-green-500/20 to-emerald-500/20",
@@ -27,7 +27,7 @@ const ServiciosDestacados = () => {
   ];
 
   return (
-    <section className="py-20 px-6 bg-gradient-to-b from-[#0d0d0d] to-background-dark">
+    <section className="py-20 px-6 bg-gradient-to-b from-[#0d0d0d] to-background-dark section-fade">
       <div className="max-w-[1200px] mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-black italic uppercase tracking-tighter mb-4">

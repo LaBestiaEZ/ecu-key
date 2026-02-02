@@ -18,7 +18,7 @@ const ServiciosLlaves = () => {
   ];
 
   return (
-    <section className="py-24 px-6 bg-[#0a0a0a]" id="servicios">
+    <section className="py-24 px-6 bg-[#0a0a0a] section-fade-bottom" id="servicios">
       <div className="max-w-[1200px] mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tighter italic mb-4 break-words">

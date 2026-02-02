@@ -18,7 +18,7 @@ const PorQueElegir = () => {
   ];
 
   return (
-    <section className="py-24 px-6 bg-[#0a0a0a] relative overflow-hidden">
+    <section className="py-24 px-6 bg-[#0a0a0a] relative overflow-hidden section-fade">
       <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 blur-[120px] rounded-full"></div>
       
       <div className="max-w-[1200px] mx-auto relative z-10">

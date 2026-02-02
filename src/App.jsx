@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Header from './components/common/Header';
 import Footer from './components/common/Footer';
+import ScrollToTop from './components/common/ScrollToTop';
 import Home from './pages/Home';
 import Citas from './pages/Citas';
 import Contacto from './pages/Contacto';
@@ -12,6 +13,7 @@ import SistemasContaminacion from './pages/SistemasContaminacion';
 function App() {
   return (
     <Router>
+      <ScrollToTop />
       <div className="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white transition-colors duration-300 dark">
         <Header />
         <Routes>

@@ -24,7 +24,7 @@ const CerrajeriaTecnica = () => {
   ];
 
   return (
-    <section className="py-24 px-6 bg-background-dark">
+    <section className="py-24 px-6 bg-background-dark section-fade-bottom">
       <div className="max-w-[1200px] mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-20">
           <div className="max-w-2xl">

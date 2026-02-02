@@ -1,6 +1,7 @@
 import ServiciosHero from '../components/servicios/ServiciosHero';
 import CerrajeriaTecnica from '../components/servicios/CerrajeriaTecnica';
 import PerformanceTuning from '../components/servicios/PerformanceTuning';
+import SistemasAnticontaminacion from '../components/servicios/SistemasAnticontaminacion';
 import ServiciosCTA from '../components/servicios/ServiciosCTA';
 import SEO from '../components/common/SEO';
 
@@ -18,6 +19,7 @@ const Servicios = () => {
           <ServiciosHero />
           <CerrajeriaTecnica />
           <PerformanceTuning />
+          <SistemasAnticontaminacion />
           <ServiciosCTA />
         </main>
       </div>

@@ -70,4 +70,48 @@ body {
     transform: translateY(-5px);
     box-shadow: 0 20px 40px rgba(242, 13, 13, 0.15);
   }
+
+  .section-fade {
+    position: relative;
+  }
+
+  .section-fade::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: linear-gradient(to bottom, rgba(13, 13, 13, 1), transparent);
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .section-fade::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: linear-gradient(to top, rgba(13, 13, 13, 1), transparent);
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .section-fade-bottom {
+    position: relative;
+  }
+
+  .section-fade-bottom::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: linear-gradient(to top, rgba(13, 13, 13, 1), transparent);
+    pointer-events: none;
+    z-index: 10;
+  }
 }

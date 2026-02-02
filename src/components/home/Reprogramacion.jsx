@@ -13,12 +13,12 @@ const Reprogramacion = () => {
     {
       icon: 'minor_crash',
       titulo: 'Sistemas de Emisión',
-      descripcion: 'Soluciones electrónicas para problemas de filtros de partículas (DPF), EGR y sistemas de Adblue.'
+      descripcion: 'Soluciones electrónicas para vehículos de competición. Optimización de sistemas anticontaminación.'
     }
   ];
 
   return (
-    <section className="py-24 px-6 bg-background-dark" id="reprogramacion">
+    <section className="py-24 px-6 bg-background-dark section-fade" id="reprogramacion">
       <div className="max-w-[1200px] mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 border-l-4 border-primary pl-4 md:pl-8">
           <div>

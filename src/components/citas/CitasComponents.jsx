@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-const ServicioCard = ({ icon, titulo, descripcion, logos, variant = 'default' }) => {
+const ServicioCard = ({ icon, titulo, descripcion, logos, variant = 'default', onClick }) => {
   return (
     <div className="group relative bg-white dark:bg-card-dark border-2 border-zinc-200 dark:border-border-dark p-6 rounded-2xl hover:border-primary transition-all cursor-pointer overflow-hidden shadow-sm">
       <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 -mr-10 -mt-10 rounded-full group-hover:bg-primary/10 transition-colors"></div>
@@ -23,11 +23,11 @@ const ServicioCard = ({ icon, titulo, descripcion, logos, variant = 'default' })
         <h4 className="text-xl font-black mb-2">{titulo}</h4>
         <p className="text-sm text-slate-500 dark:text-zinc-400 mb-6">{descripcion}</p>
         {variant === 'primary' ? (
-          <button className="w-full bg-primary text-white py-3 rounded-xl text-sm font-bold transition-all shadow-md">
+          <button onClick={onClick} className="w-full bg-primary text-white py-3 rounded-xl text-sm font-bold transition-all shadow-md">
             Seleccionar Servicio
           </button>
         ) : (
-          <button className="w-full bg-slate-100 dark:bg-zinc-800 hover:bg-primary hover:text-white dark:hover:bg-primary py-3 rounded-xl text-sm font-bold transition-all">
+          <button onClick={onClick} className="w-full bg-slate-100 dark:bg-zinc-800 hover:bg-primary hover:text-white dark:hover:bg-primary py-3 rounded-xl text-sm font-bold transition-all">
             Seleccionar Servicio
           </button>
         )}
@@ -36,13 +36,13 @@ const ServicioCard = ({ icon, titulo, descripcion, logos, variant = 'default' })
   );
 };
 
-const ServicioMiniCard = ({ icon, titulo, descripcion }) => {
+const ServicioMiniCard = ({ icon, titulo, descripcion, onClick }) => {
   return (
     <div className="bg-white dark:bg-card-dark border border-zinc-200 dark:border-border-dark p-5 rounded-xl hover:border-primary/50 transition-all cursor-pointer">
       <span className="material-symbols-outlined text-primary text-3xl mb-3">{icon}</span>
       <h4 className="text-lg font-bold mb-1">{titulo}</h4>
       <p className="text-sm text-slate-500 dark:text-zinc-400 mb-4">{descripcion}</p>
-      <button className="w-full border border-zinc-200 dark:border-border-dark hover:bg-zinc-100 dark:hover:bg-zinc-800 py-2 rounded-lg text-xs font-semibold">
+      <button onClick={onClick} className="w-full border border-zinc-200 dark:border-border-dark hover:bg-zinc-100 dark:hover:bg-zinc-800 py-2 rounded-lg text-xs font-semibold">
         Configurar Cita
       </button>
     </div>

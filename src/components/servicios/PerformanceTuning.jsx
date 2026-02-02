@@ -1,11 +1,11 @@
 const PerformanceTuning = () => {
   return (
-    <section className="py-24 px-6 bg-[#0d0d0d] relative overflow-hidden">
+    <section className="py-24 px-6 bg-[#0d0d0d] relative overflow-hidden section-fade">
       <div className="absolute top-0 right-0 w-1/2 h-full opacity-20 pointer-events-none">
         <img
           alt="Engine bay detail"
           className="w-full h-full object-cover"
-          src="https://lh3.googleusercontent.com/aida-public/AB6AXuBe7rx4dFG8H7Vtv_9PK3UHNFDmK_xyC4qKhEwKvmI2x0XDrF8Uu6TRL7TZKwNHmT4wUhh2V22W-MkYUk6piUil_eKfBgnCIsmZbaKqoktJahqKJVnzFfkg3hkRVrP7tlmwjxKnoRxKRukGzcPXniNlOHaYXNx_maDygMeK4PHPPdp4VT-sbHqV7yR3fKt1K38AuLj5-w97XslKnnEJ--y4yX9Cr2bKwes7Pi0XzkSOolEhZlDTfppwzAZV42RrHJbNG--L7vfpI4UT"
+          src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=1200&h=800&fit=crop"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0d0d0d] via-transparent to-transparent"></div>
       </div>
@@ -52,52 +52,247 @@ const PerformanceTuning = () => {
                 Ver Más Info
                 <span className="material-symbols-outlined">bolt</span>
               </a>
-              <a 
-                href="/citas" 
-                className="border border-primary text-primary hover:bg-primary hover:text-white px-10 py-5 rounded font-black text-base uppercase tracking-widest transition-all flex items-center justify-center gap-3"
-              >
-                Reserva tu Cita
-              </a>
+              
             </div>
           </div>
 
-          <div className="bg-black/50 backdrop-blur-md border border-white/10 p-8 rounded-3xl relative overflow-hidden group">
+          <div className="bg-black/50 backdrop-blur-md border border-white/10 p-8 rounded-3xl relative overflow-hidden">
             <div className="absolute top-4 left-6 flex gap-2">
               <div className="size-2 rounded-full bg-red-500"></div>
               <div className="size-2 rounded-full bg-yellow-500"></div>
               <div className="size-2 rounded-full bg-green-500"></div>
             </div>
+            
             <div className="mt-8">
-              <div className="flex justify-between items-end h-64 gap-2">
-                {[40, 55, 70, 85, 95].map((height, index) => (
-                  <div key={index} className="w-full bg-white/5 rounded-t-lg relative group">
-                    <div
-                      className="absolute bottom-0 w-full bg-primary/20 transition-all group-hover:h-full"
-                      style={{ height: `${height}%` }}
-                    ></div>
-                    <div
-                      className="absolute bottom-0 w-full bg-primary shadow-[0_0_15px_rgba(242,13,13,0.5)] transition-all"
-                      style={{ height: `${height - 20}%` }}
-                    ></div>
+              <div className="flex items-center justify-between mb-6">
+                <h4 className="text-xs font-bold uppercase text-slate-400">Curva de Potencia y Par Comparativa</h4>
+                <div className="flex gap-4 text-[9px] font-bold uppercase">
+                  <div className="flex items-center gap-1.5">
+                    <div className="w-3 h-1 bg-slate-500 rounded"></div>
+                    <span className="text-slate-500">Stock (CV)</span>
                   </div>
-                ))}
+                  <div className="flex items-center gap-1.5">
+                    <div className="w-3 h-[2px] bg-slate-500 border-dashed"></div>
+                    <span className="text-slate-500">Stock (Nm)</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <div className="w-3 h-1 bg-primary rounded"></div>
+                    <span className="text-primary">Stage 2 (CV)</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <div className="w-3 h-[2px] bg-primary border-dashed"></div>
+                    <span className="text-primary">Stage 2 (Nm)</span>
+                  </div>
+                </div>
               </div>
-              <div className="flex justify-between mt-4 text-[10px] font-bold text-slate-500 uppercase tracking-widest">
-                <span>2k RPM</span>
-                <span>3k RPM</span>
-                <span>4k RPM</span>
-                <span>5k RPM</span>
-                <span>6k RPM</span>
+
+              <div className="relative h-80">
+                {/* Grid de fondo */}
+                <div className="absolute inset-0">
+                  {[...Array(5)].map((_, i) => (
+                    <div 
+                      key={i} 
+                      className="absolute w-full border-t border-white/5" 
+                      style={{ bottom: `${(i + 1) * 20}%` }}
+                    />
+                  ))}
+                </div>
+
+                {/* SVG con las curvas */}
+                <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="stockGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" style={{ stopColor: '#64748b', stopOpacity: 0.3 }} />
+                      <stop offset="100%" style={{ stopColor: '#64748b', stopOpacity: 0 }} />
+                    </linearGradient>
+                    <linearGradient id="tunedGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" style={{ stopColor: '#f20d0d', stopOpacity: 0.4 }} />
+                      <stop offset="100%" style={{ stopColor: '#f20d0d', stopOpacity: 0 }} />
+                    </linearGradient>
+                  </defs>
+                  
+                  {(() => {
+                    const data = [
+                      { stockCv: 56,  stockPar: 240, tunedCv: 75,  tunedPar: 320 },    // 1.5k
+                      { stockCv: 84,  stockPar: 310, tunedCv: 117, tunedPar: 430 },    // 1.75k
+                      { stockCv: 115, stockPar: 370, tunedCv: 158, tunedPar: 510 },    // 2k
+                      { stockCv: 137, stockPar: 390, tunedCv: 189, tunedPar: 540 },    // 2.25k
+                      { stockCv: 152, stockPar: 390, tunedCv: 213, tunedPar: 550 },    // 2.5k
+                      { stockCv: 165, stockPar: 385, tunedCv: 228, tunedPar: 545 },    // 2.75k
+                      { stockCv: 175, stockPar: 375, tunedCv: 238, tunedPar: 535 },    // 3k
+                      { stockCv: 183, stockPar: 360, tunedCv: 245, tunedPar: 520 },    // 3.25k
+                      { stockCv: 187, stockPar: 340, tunedCv: 248, tunedPar: 500 },    // 3.5k
+                      { stockCv: 186, stockPar: 320, tunedCv: 247, tunedPar: 475 },    // 3.75k
+                      { stockCv: 184, stockPar: 295, tunedCv: 243, tunedPar: 445 },    // 4k
+                      { stockCv: 178, stockPar: 270, tunedCv: 235, tunedPar: 410 },    // 4.25k
+                      { stockCv: 168, stockPar: 240, tunedCv: 223, tunedPar: 370 },    // 4.5k
+                      { stockCv: 155, stockPar: 210, tunedCv: 205, tunedPar: 325 },    // 4.75k
+                      { stockCv: 140, stockPar: 180, tunedCv: 185, tunedPar: 280 }     // 5k
+                    ];
+                    
+                    const maxValueCv = 250;
+                    const maxValuePar = 600;
+                    const width = 100;
+                    const height = 100;
+                    const segmentWidth = width / (data.length - 1);
+                    
+                    // Crear paths para curvas de potencia (CV)
+                    const stockCvPath = data.map((point, i) => {
+                      const x = i * segmentWidth;
+                      const y = height - (point.stockCv / maxValueCv * height);
+                      return `${i === 0 ? 'M' : 'L'} ${x} ${y}`;
+                    }).join(' ');
+                    
+                    const tunedCvPath = data.map((point, i) => {
+                      const x = i * segmentWidth;
+                      const y = height - (point.tunedCv / maxValueCv * height);
+                      return `${i === 0 ? 'M' : 'L'} ${x} ${y}`;
+                    }).join(' ');
+                    
+                    // Crear paths para curvas de par
+                    const stockParPath = data.map((point, i) => {
+                      const x = i * segmentWidth;
+                      const y = height - (point.stockPar / maxValuePar * height);
+                      return `${i === 0 ? 'M' : 'L'} ${x} ${y}`;
+                    }).join(' ');
+                    
+                    const tunedParPath = data.map((point, i) => {
+                      const x = i * segmentWidth;
+                      const y = height - (point.tunedPar / maxValuePar * height);
+                      return `${i === 0 ? 'M' : 'L'} ${x} ${y}`;
+                    }).join(' ');
+                    
+                    // Áreas bajo las curvas CV
+                    const stockCvAreaPath = stockCvPath + ` L ${width} ${height} L 0 ${height} Z`;
+                    const tunedCvAreaPath = tunedCvPath + ` L ${width} ${height} L 0 ${height} Z`;
+                    
+                    return (
+                      <>
+                        {/* Área stock CV */}
+                        <path
+                          d={stockCvAreaPath}
+                          fill="url(#stockGradient)"
+                          vectorEffect="non-scaling-stroke"
+                        />
+                        
+                        {/* Línea stock CV */}
+                        <path
+                          d={stockCvPath}
+                          fill="none"
+                          stroke="#64748b"
+                          strokeWidth="0.3"
+                          vectorEffect="non-scaling-stroke"
+                        />
+                        
+                        {/* Área tuned CV */}
+                        <path
+                          d={tunedCvAreaPath}
+                          fill="url(#tunedGradient)"
+                          vectorEffect="non-scaling-stroke"
+                        />
+                        
+                        {/* Línea tuned CV */}
+                        <path
+                          d={tunedCvPath}
+                          fill="none"
+                          stroke="#f20d0d"
+                          strokeWidth="0.4"
+                          vectorEffect="non-scaling-stroke"
+                          className="drop-shadow-[0_0_8px_rgba(242,13,13,0.6)]"
+                        />
+                        
+                        {/* Línea stock Par (punteada) */}
+                        <path
+                          d={stockParPath}
+                          fill="none"
+                          stroke="#94a3b8"
+                          strokeWidth="0.4"
+                          strokeDasharray="4,3"
+                          vectorEffect="non-scaling-stroke"
+                          opacity="0.9"
+                        />
+                        
+                        {/* Línea tuned Par (punteada) */}
+                        <path
+                          d={tunedParPath}
+                          fill="none"
+                          stroke="#ff4444"
+                          strokeWidth="0.5"
+                          strokeDasharray="4,3"
+                          vectorEffect="non-scaling-stroke"
+                          opacity="0.9"
+                        />
+                        
+                        {/* Puntos en la curva tuned CV */}
+                        {data.map((point, i) => {
+                          const x = i * segmentWidth;
+                          const y = height - (point.tunedCv / maxValueCv * height);
+                          return (
+                            <circle
+                              key={i}
+                              cx={x}
+                              cy={y}
+                              r="0.4"
+                              fill="#f20d0d"
+                              className="drop-shadow-[0_0_4px_rgba(242,13,13,0.8)]"
+                            />
+                          );
+                        })}
+                      </>
+                    );
+                  })()}
+                </svg>
+
+                {/* Etiquetas RPM */}
+                <div className="absolute -bottom-6 left-0 right-0 flex justify-between">
+                  {['1.5k', '2k', '2.5k', '3k', '3.5k', '4k', '4.5k', '5k'].map((rpm, i) => (
+                    <span key={i} className="text-[9px] font-bold text-slate-600 uppercase tracking-wider">
+                      {rpm}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              
+              <div className="mt-8 text-center text-[10px] font-bold text-slate-600 uppercase tracking-wider">
+                RPM
               </div>
             </div>
-            <div className="mt-8 pt-6 border-t border-white/5 flex items-center justify-between">
-              <div>
-                <p className="text-[10px] text-slate-500 uppercase font-black">Potencia Final</p>
-                <p className="text-2xl font-black italic">
-                  +45 HP <span className="text-primary tracking-tighter text-sm uppercase">Stage 2</span>
-                </p>
+            
+            <div className="mt-6 pt-6 border-t border-white/5 grid grid-cols-2 gap-6">
+              <div className="space-y-3">
+                <p className="text-[9px] text-slate-400 uppercase font-black mb-2">Potencia (CV)</p>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-[9px] text-slate-500 uppercase font-black mb-1">Stock</p>
+                    <p className="text-lg font-black italic text-slate-400">186 HP</p>
+                  </div>
+                  <div>
+                    <p className="text-[9px] text-slate-500 uppercase font-black mb-1">Stage 2</p>
+                    <p className="text-lg font-black italic text-primary">248 HP</p>
+                  </div>
+                  <div>
+                    <p className="text-[9px] text-slate-500 uppercase font-black mb-1">Ganancia</p>
+                    <p className="text-lg font-black italic text-green-400">+33%</p>
+                  </div>
+                </div>
               </div>
-              <span className="material-symbols-outlined text-primary text-4xl animate-pulse">query_stats</span>
+              <div className="space-y-3">
+                <p className="text-[9px] text-slate-400 uppercase font-black mb-2">Par Motor (Nm)</p>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-[9px] text-slate-500 uppercase font-black mb-1">Stock</p>
+                    <p className="text-lg font-black italic text-slate-400">390 Nm</p>
+                  </div>
+                  <div>
+                    <p className="text-[9px] text-slate-500 uppercase font-black mb-1">Stage 2</p>
+                    <p className="text-lg font-black italic text-primary">550 Nm</p>
+                  </div>
+                  <div>
+                    <p className="text-[9px] text-slate-500 uppercase font-black mb-1">Ganancia</p>
+                    <p className="text-lg font-black italic text-green-400">+41%</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>

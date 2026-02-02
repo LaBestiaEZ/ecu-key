@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import logo from '../../assets/logo-ecukey.svg';
 
 const Hero = () => {
@@ -12,22 +13,27 @@ const Hero = () => {
       
       <div className="relative z-10 max-w-[1200px] px-6 w-full grid md:grid-cols-2 gap-12 items-center">
         <div className="space-y-6 text-center md:text-left">
-          <div className="inline-block bg-primary px-3 py-1 rounded text-[10px] font-black uppercase tracking-[0.3em] mb-4">
+          
+          <div className="inline-flex items-center gap-2 bg-primary/100 border border-primary/30 px-4 py-1.5 rounded-full text-[11px] font-black uppercase tracking-[0.2em] mb-6 text-white">
             Especialista en Rendimiento en Murcia
           </div>
           <h1 className="text-4xl md:text-7xl font-black italic uppercase tracking-tighter leading-[0.9] text-white break-words">
-            Seguridad &amp; <span className="text-primary">Potencia</span> de Élite
+            Seguridad &amp; <span className="text-primary">Potencia</span>
           </h1>
           <p className="text-base md:text-xl text-slate-300 font-light max-w-xl leading-relaxed mx-auto md:mx-0 break-words">
-            Cerrajería automotriz profesional y especialistas en reprogramación de centralitas. Duplicado de llaves inteligentes con tecnología de concesionario.
+            Especialistas en reprogramación de centralitas y cerrajería automotriz. Repros a medida y duplicado de llaves con tecnología de concesionario.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 pt-6 justify-center md:justify-start">
-            <button className="bg-primary hover:bg-red-700 text-white px-10 py-4 rounded-lg font-black text-base uppercase tracking-widest transition-all shadow-xl shadow-primary/30">
-              Reserva tu Cita
-            </button>
-            <button className="border border-white/20 hover:bg-white/10 text-white px-10 py-4 rounded-lg font-black text-base uppercase tracking-widest transition-all backdrop-blur-sm">
-              Ver Servicios
-            </button>
+            <Link to="/citas">
+              <button className="bg-primary hover:bg-red-700 text-white px-10 py-4 rounded-lg font-black text-base uppercase tracking-widest transition-all shadow-xl shadow-primary/30">
+                Reserva tu Cita
+              </button>
+            </Link>
+            <Link to="/servicios">
+              <button className="border border-white/20 hover:bg-white/10 text-white px-10 py-4 rounded-lg font-black text-base uppercase tracking-widest transition-all backdrop-blur-sm">
+                Ver Servicios
+              </button>
+            </Link>
           </div>
         </div>
         

@@ -6,9 +6,9 @@ const SistemasContaminacion = () => {
   return (
     <>
       <SEO 
-        title="Repro ECU - Anulaciones DPF, EGR, AdBlue en Murcia | Ecu Key"
-        description="Repro profesional para anulaciones: DPF, EGR, AdBlue, catalizador. Eliminación de averías y mejora del rendimiento. Servicio especializado en Murcia."
-        keywords="repro anulaciones Murcia, anulación DPF Murcia, eliminar EGR, AdBlue off, repro FAP, catalizador obstruido, FAP limpieza, solución avería motor, eliminar testigos motor Murcia, repro ECU anulaciones"
+        title="Repro ECU - Soluciones Anticontaminación Competición Murcia | Ecu Key"
+        description="Repro profesional para vehículos de competición. Soluciones anticontaminación y optimización de sistemas. Mejora del rendimiento. Servicio especializado en Murcia."
+        keywords="repro competición Murcia, soluciones anticontaminación, repro ECU competición, optimización motor, stage 1 stage 2 stage 3, chip tuning Murcia, preparación vehículos competición, repro profesional Murcia"
         canonical="https://ecu-key.es/servicios/sistemas-contaminacion"
       />
       <div className="relative flex min-h-screen flex-col overflow-x-hidden carbon-pattern">
@@ -48,7 +48,7 @@ const SistemasContaminacion = () => {
                   <Card className="p-8">
                     <div className="flex items-center gap-3 mb-6">
                       <div className="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center">
-                        <span className="text-3xl">🔥</span>
+                        <span className="material-symbols-outlined text-4xl text-primary">filter_alt</span>
                       </div>
                       <div>
                         <h2 className="text-2xl font-bold">DPF / FAP</h2>
@@ -100,7 +100,7 @@ const SistemasContaminacion = () => {
                   <Card className="p-8">
                     <div className="flex items-center gap-3 mb-6">
                       <div className="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center">
-                        <span className="text-3xl">♻️</span>
+                        <span className="material-symbols-outlined text-4xl text-primary">sync</span>
                       </div>
                       <div>
                         <h2 className="text-2xl font-bold">Válvula EGR</h2>
@@ -152,7 +152,7 @@ const SistemasContaminacion = () => {
                   <Card className="p-8">
                     <div className="flex items-center gap-3 mb-6">
                       <div className="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center">
-                        <span className="text-3xl">💧</span>
+                        <span className="material-symbols-outlined text-4xl text-primary">water_drop</span>
                       </div>
                       <div>
                         <h2 className="text-2xl font-bold">Sistema AdBlue</h2>
@@ -204,7 +204,7 @@ const SistemasContaminacion = () => {
                   <Card className="p-8">
                     <div className="flex items-center gap-3 mb-6">
                       <div className="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center">
-                        <span className="text-3xl">🧪</span>
+                        <span className="material-symbols-outlined text-4xl text-primary">science</span>
                       </div>
                       <div>
                         <h2 className="text-2xl font-bold">Catalizador</h2>
@@ -292,26 +292,26 @@ const SistemasContaminacion = () => {
 
                   <Card className="p-8 bg-gradient-to-br from-primary/5 to-transparent border-primary/20">
                     <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
-                      <span className="material-symbols-outlined text-primary">emoji_objects</span>
+                      <span className="material-symbols-outlined text-primary">lightbulb</span>
                       Ventajas
                     </h3>
                     <div className="space-y-4">
                       <div className="flex items-start gap-3">
-                        <span className="text-2xl">💰</span>
+                        <span className="material-symbols-outlined text-2xl text-primary">savings</span>
                         <div>
                           <h4 className="font-bold text-sm mb-1">Ahorro Económico</h4>
                           <p className="text-xs text-slate-600 dark:text-zinc-400">Evita costosas reparaciones y reemplazos</p>
                         </div>
                       </div>
                       <div className="flex items-start gap-3">
-                        <span className="text-2xl">⚡</span>
+                        <span className="material-symbols-outlined text-2xl text-primary">bolt</span>
                         <div>
                           <h4 className="font-bold text-sm mb-1">Mejor Rendimiento</h4>
                           <p className="text-xs text-slate-600 dark:text-zinc-400">Recupera potencia y respuesta original</p>
                         </div>
                       </div>
                       <div className="flex items-start gap-3">
-                        <span className="text-2xl">🔧</span>
+                        <span className="material-symbols-outlined text-2xl text-primary">build</span>
                         <div>
                           <h4 className="font-bold text-sm mb-1">Menos Averías</h4>
                           <p className="text-xs text-slate-600 dark:text-zinc-400">Elimina problemas recurrentes</p>
