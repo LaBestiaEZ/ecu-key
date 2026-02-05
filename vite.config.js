@@ -9,9 +9,6 @@ export default defineConfig({
       jsxRuntime: 'automatic',
     })
   ],
-  // In some environments Vite may try to analyze HTML files as JS imports.
-  // Including HTML files as assets prevents import-analysis errors for inline scripts (e.g. analytics snippets).
-  assetsInclude: ['**/*.html'],
   build: {
     rollupOptions: {
       output: {
