@@ -151,6 +151,19 @@ const CalendarioCitas = () => {
     return checkDate < today;
   };
 
+  const isTimeSlotTooSoon = (date, timeStr) => {
+    // Crear fecha/hora combinada del slot seleccionado
+    const [hours, minutes] = timeStr.split(':').map(Number);
+    const slotDateTime = new Date(date);
+    slotDateTime.setHours(hours, minutes, 0, 0);
+    
+    // Calcular 6 horas desde ahora
+    const now = new Date();
+    const minimumDateTime = new Date(now.getTime() + 6 * 60 * 60 * 1000);
+    
+    return slotDateTime < minimumDateTime;
+  };
+
   const handlePrevMonth = () => {
     setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1, 1));
   };
@@ -311,7 +324,7 @@ const CalendarioCitas = () => {
                   <div>
                     <p className="text-xs text-gray-500 dark:text-zinc-500 uppercase tracking-wider font-bold">Fecha</p>
                     <p className="text-base font-semibold text-gray-900 dark:text-white">
-                      {fechaSeleccionada?.toLocaleDateString('es-ES', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+                      {selectedDate?.toLocaleDateString('es-ES', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
                     </p>
                   </div>
                 </div>
@@ -319,7 +332,7 @@ const CalendarioCitas = () => {
                   <span className="material-symbols-outlined text-primary mt-0.5">schedule</span>
                   <div>
                     <p className="text-xs text-gray-500 dark:text-zinc-500 uppercase tracking-wider font-bold">Hora</p>
-                    <p className="text-base font-semibold text-gray-900 dark:text-white">{horaSeleccionada}</p>
+                    <p className="text-base font-semibold text-gray-900 dark:text-white">{selectedTime}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
@@ -345,8 +358,8 @@ const CalendarioCitas = () => {
                 onClick={() => {
                   setCurrentStep(1);
                   setSelectedService(null);
-                  setFechaSeleccionada(null);
-                  setHoraSeleccionada(null);
+                  setSelectedDate(new Date());
+                  setSelectedTime('09:00');
                   setVehiculo('');
                   setNombre('');
                   setTelefono('');
@@ -517,28 +530,38 @@ const CalendarioCitas = () => {
                   </div>
                 ) : (
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-                    {(horariosDisponibles.length > 0 ? horariosDisponibles : horarios.map(h => ({ hora: h, available: true }))).map(({ hora, available }) => (
-                      <button
-                        key={hora}
-                        type="button"
-                        onClick={() => available && setSelectedTime(hora)}
-                        disabled={!available}
-                        className={`py-3 text-sm border rounded-lg font-bold transition-all relative ${
-                          !available
-                            ? 'border-zinc-200 dark:border-border-dark bg-zinc-100 dark:bg-zinc-900 text-zinc-400 cursor-not-allowed opacity-50'
-                            : selectedTime === hora
-                            ? 'border-primary text-primary bg-primary/5'
-                            : 'border-zinc-200 dark:border-border-dark hover:border-primary'
-                        }`}
-                      >
-                        {hora}
-                        {!available && (
-                          <span className="absolute top-1 right-1 text-xs text-red-500">
-                            <span className="material-symbols-outlined text-sm">block</span>
-                          </span>
-                        )}
-                      </button>
-                    ))}
+                    {(horariosDisponibles.length > 0 ? horariosDisponibles : horarios.map(h => ({ hora: h, available: true }))).map(({ hora, available }) => {
+                      const isTooSoon = isTimeSlotTooSoon(selectedDate, hora);
+                      const isDisabled = !available || isTooSoon;
+                      
+                      return (
+                        <button
+                          key={hora}
+                          type="button"
+                          onClick={() => !isDisabled && setSelectedTime(hora)}
+                          disabled={isDisabled}
+                          className={`py-3 text-sm border rounded-lg font-bold transition-all relative ${
+                            isDisabled
+                              ? 'border-zinc-200 dark:border-border-dark bg-zinc-100 dark:bg-zinc-900 text-zinc-400 cursor-not-allowed opacity-50'
+                              : selectedTime === hora
+                              ? 'border-primary text-primary bg-primary/5'
+                              : 'border-zinc-200 dark:border-border-dark hover:border-primary'
+                          }`}
+                        >
+                          {hora}
+                          {!available && (
+                            <span className="absolute top-1 right-1 text-xs text-red-500" title="Hora ocupada">
+                              <span className="material-symbols-outlined text-sm">event_busy</span>
+                            </span>
+                          )}
+                          {available && isTooSoon && (
+                            <span className="absolute top-1 right-1 text-xs text-orange-500" title="Menos de 6h de antelación">
+                              <span className="material-symbols-outlined text-sm">schedule</span>
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
                   </div>
                 )}
               </div>

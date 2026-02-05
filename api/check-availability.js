@@ -43,11 +43,23 @@ export default async function handler(req, res) {
 
     const busySlots = fb.data.calendars?.[process.env.GOOGLE_CALENDAR_ID]?.busy || [];
 
+    // Fecha/hora actual y mínima (6 horas desde ahora)
+    const now = new Date();
+    const minimumDateTime = new Date(now.getTime() + 6 * 60 * 60 * 1000);
+
     // Comprobar cada horario propuesto
     const availability = horarios.map(hora => {
       const [hours, minutes] = hora.split(':').map(Number);
       const slotStart = new Date(year, month - 1, day, hours, minutes);
       const slotEnd = new Date(slotStart.getTime() + 60 * 60 * 1000); // +1 hora
+
+      // Verificar si está en el pasado o muy pronto (menos de 6h)
+      if (slotStart < minimumDateTime) {
+        return {
+          hora,
+          available: false
+        };
+      }
 
       // Verificar si se solapa con alguna franja ocupada
       const isOccupied = busySlots.some(busy => {

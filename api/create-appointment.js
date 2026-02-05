@@ -54,6 +54,18 @@ export default async function handler(req, res) {
     const durationMinutes = parseInt(duracion, 10) || 60;
     const { start, end } = parseDateTime(fecha, hora, durationMinutes);
 
+    // Validar que la cita no sea en el pasado
+    const now = new Date();
+    if (start < now) {
+      return res.status(400).json({ error: 'No se pueden reservar citas en fechas pasadas' });
+    }
+
+    // Validar que la cita tenga al menos 6 horas de antelación
+    const sixHoursFromNow = new Date(now.getTime() + 6 * 60 * 60 * 1000);
+    if (start < sixHoursFromNow) {
+      return res.status(400).json({ error: 'Las citas deben reservarse con al menos 6 horas de antelación' });
+    }
+
     const calendar = await getCalendarClient();
 
     const event = {
