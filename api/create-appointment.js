@@ -1,52 +1,66 @@
 import { google } from 'googleapis';
 
+// Soporta dos modos de autenticación:
+// 1) Cuenta de servicio: establecer GOOGLE_SERVICE_ACCOUNT_EMAIL, GOOGLE_PRIVATE_KEY y compartir el calendario con la cuenta de servicio.
+// 2) OAuth2 (usuario): establecer GOOGLE_OAUTH_CLIENT_ID, GOOGLE_OAUTH_CLIENT_SECRET, GOOGLE_OAUTH_REFRESH_TOKEN.
+
+function parseDateTime(fecha, hora, durationMinutes = 60) {
+  const [year, month, day] = fecha.split('-').map(Number);
+  const [hours, minutes] = hora.split(':').map(Number);
+  const start = new Date(year, month - 1, day, hours, minutes);
+  const end = new Date(start.getTime() + durationMinutes * 60 * 1000);
+  return { start, end };
+}
+
+async function getCalendarClient() {
+  // Preferir OAuth2 si están disponibles
+  if (process.env.GOOGLE_OAUTH_CLIENT_ID && process.env.GOOGLE_OAUTH_CLIENT_SECRET && process.env.GOOGLE_OAUTH_REFRESH_TOKEN) {
+    const oAuth2Client = new google.auth.OAuth2(
+      process.env.GOOGLE_OAUTH_CLIENT_ID,
+      process.env.GOOGLE_OAUTH_CLIENT_SECRET
+    );
+    oAuth2Client.setCredentials({ refresh_token: process.env.GOOGLE_OAUTH_REFRESH_TOKEN });
+    // El cliente de google apis acepta el auth client directamente
+    return google.calendar({ version: 'v3', auth: oAuth2Client });
+  }
+
+  // Fallback a cuenta de servicio
+  if (process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL && process.env.GOOGLE_PRIVATE_KEY) {
+    const auth = new google.auth.GoogleAuth({
+      credentials: {
+        client_email: process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL,
+        private_key: process.env.GOOGLE_PRIVATE_KEY.replace(/\\n/g, '\n'),
+      },
+      scopes: ['https://www.googleapis.com/auth/calendar'],
+    });
+    return google.calendar({ version: 'v3', auth });
+  }
+
+  throw new Error('No hay credenciales de Google configuradas. Configure GOOGLE_OAUTH_* o GOOGLE_SERVICE_ACCOUNT_* en las variables de entorno.');
+}
+
 export default async function handler(req, res) {
-  // Solo permitir POST
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Método no permitido' });
   }
 
   try {
-    const { fecha, hora, vehiculo, telefono, servicio } = req.body;
+    const { fecha, hora, vehiculo, telefono, servicio, duracion } = req.body;
 
-    // Validar datos
     if (!fecha || !hora || !vehiculo || !telefono) {
-      return res.status(400).json({ error: 'Faltan datos requeridos' });
+      return res.status(400).json({ error: 'Faltan datos requeridos: fecha, hora, vehiculo, telefono' });
     }
 
-    // Configurar Google Calendar API
-    const auth = new google.auth.GoogleAuth({
-      credentials: {
-        client_email: process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL,
-        private_key: process.env.GOOGLE_PRIVATE_KEY?.replace(/\\n/g, '\n'),
-      },
-      scopes: ['https://www.googleapis.com/auth/calendar'],
-    });
+    const durationMinutes = parseInt(duracion, 10) || 60;
+    const { start, end } = parseDateTime(fecha, hora, durationMinutes);
 
-    const calendar = google.calendar({ version: 'v3', auth });
+    const calendar = await getCalendarClient();
 
-    // Crear fecha y hora del evento
-    const [year, month, day] = fecha.split('-');
-    const [hours, minutes] = hora.split(':');
-    const startDateTime = new Date(year, month - 1, day, hours, minutes);
-    const endDateTime = new Date(startDateTime.getTime() + 60 * 60 * 1000); // +1 hora
-
-    // Crear evento en Google Calendar
     const event = {
-      summary: `Cita: ${servicio || 'Servicio de Cerrajería/Reprogramación'}`,
-      description: `
-        Cliente: ${telefono}
-        Vehículo: ${vehiculo}
-        Servicio: ${servicio || 'No especificado'}
-      `,
-      start: {
-        dateTime: startDateTime.toISOString(),
-        timeZone: 'Europe/Madrid',
-      },
-      end: {
-        dateTime: endDateTime.toISOString(),
-        timeZone: 'Europe/Madrid',
-      },
+      summary: `Cita: ${servicio || 'Servicio'}`,
+      description: `Cliente: ${telefono}\\nVehículo: ${vehiculo}\\nServicio: ${servicio || 'No especificado'}`,
+      start: { dateTime: start.toISOString(), timeZone: process.env.GOOGLE_CALENDAR_TIMEZONE || 'Europe/Madrid' },
+      end: { dateTime: end.toISOString(), timeZone: process.env.GOOGLE_CALENDAR_TIMEZONE || 'Europe/Madrid' },
       attendees: [],
       reminders: {
         useDefault: false,
@@ -57,24 +71,33 @@ export default async function handler(req, res) {
       },
     };
 
+    // Comprobar disponibilidad con FreeBusy para evitar dobles reservas
+    try {
+      const fb = await calendar.freebusy.query({
+        requestBody: {
+          timeMin: start.toISOString(),
+          timeMax: end.toISOString(),
+          items: [{ id: process.env.GOOGLE_CALENDAR_ID }]
+        }
+      });
+
+      const busy = fb.data.calendars?.[process.env.GOOGLE_CALENDAR_ID]?.busy;
+      if (busy && busy.length > 0) {
+        return res.status(409).json({ error: 'La franja seleccionada ya está ocupada. Por favor elige otro horario.' });
+      }
+    } catch (fbErr) {
+      console.error('Error comprobando FreeBusy:', fbErr);
+      // Si falla la comprobación de FreeBusy, continuamos intentando crear el evento
+    }
+
     const response = await calendar.events.insert({
       calendarId: process.env.GOOGLE_CALENDAR_ID,
       resource: event,
     });
 
-    // Enviar respuesta exitosa
-    return res.status(200).json({
-      success: true,
-      message: 'Cita creada exitosamente',
-      eventId: response.data.id,
-      eventLink: response.data.htmlLink,
-    });
-
+    return res.status(200).json({ success: true, eventId: response.data.id, eventLink: response.data.htmlLink });
   } catch (error) {
     console.error('Error al crear cita:', error);
-    return res.status(500).json({
-      error: 'Error al crear la cita',
-      details: error.message,
-    });
+    return res.status(500).json({ error: 'Error al crear la cita', details: error.message });
   }
 }

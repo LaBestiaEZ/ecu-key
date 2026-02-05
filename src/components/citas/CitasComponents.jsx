@@ -198,7 +198,14 @@ const CalendarioCitas = () => {
         setNombre('');
         setTelefono('');
       } else {
-        setMessage({ type: 'error', text: data.error || 'Error al crear la cita' });
+        // Si la API devuelve 409 => franja ocupada
+        if (response.status === 409) {
+          setMessage({ type: 'error', text: data.error || 'La franja seleccionada ya está ocupada. Elige otra.' });
+          // Volver al paso de hora para que el usuario elija otra franja
+          setCurrentStep(3);
+        } else {
+          setMessage({ type: 'error', text: data.error || 'Error al crear la cita' });
+        }
       }
     } catch (error) {
       setMessage({ type: 'error', text: 'Error de conexión. Inténtalo de nuevo.' });
