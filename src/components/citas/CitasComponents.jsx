@@ -77,7 +77,9 @@ const CalendarioCitas = () => {
   const [nombre, setNombre] = useState('');
   const [telefono, setTelefono] = useState('');
   const [loading, setLoading] = useState(false);
+  const [loadingAvailability, setLoadingAvailability] = useState(false);
   const [message, setMessage] = useState({ type: '', text: '' });
+  const [horariosDisponibles, setHorariosDisponibles] = useState([]);
 
   const horarios = ['09:00', '10:30', '12:00', '16:00', '17:30', '19:00'];
 
@@ -160,6 +162,35 @@ const CalendarioCitas = () => {
   const handleDateClick = (date) => {
     if (!isPastDate(date)) {
       setSelectedDate(date);
+      checkAvailability(date);
+    }
+  };
+
+  const checkAvailability = async (date) => {
+    setLoadingAvailability(true);
+    try {
+      const response = await fetch('/api/check-availability', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fecha: formatDateForAPI(date),
+          horarios
+        })
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        setHorariosDisponibles(data.availability);
+      } else {
+        // Si falla la comprobación, asumimos que todas las horas están disponibles
+        setHorariosDisponibles(horarios.map(h => ({ hora: h, available: true })));
+      }
+    } catch (error) {
+      console.error('Error checking availability:', error);
+      // Si falla la comprobación, asumimos que todas las horas están disponibles
+      setHorariosDisponibles(horarios.map(h => ({ hora: h, available: true })));
+    } finally {
+      setLoadingAvailability(false);
     }
   };
 
@@ -191,12 +222,12 @@ const CalendarioCitas = () => {
       const data = await response.json();
 
       if (response.ok) {
-        setMessage({ type: 'success', text: '¡Cita confirmada! Te enviaremos una confirmación.' });
-        // Reset form
-        setCurrentStep(1);
-        setVehiculo('');
-        setNombre('');
-        setTelefono('');
+        setMessage({ 
+          type: 'success', 
+          text: '¡Cita confirmada con éxito!',
+          eventLink: data.eventLink
+        });
+        // No reiniciar automáticamente, mostrar mensaje de éxito
       } else {
         // Si la API devuelve 409 => franja ocupada
         if (response.status === 409) {
@@ -252,8 +283,85 @@ const CalendarioCitas = () => {
           </div>
         </div>
 
+        {/* Success Message Screen */}
+        {message.type === 'success' && message.eventLink && (
+          <div className="p-6 md:p-8 flex-1 flex flex-col items-center justify-center text-center">
+            <div className="mb-6">
+              <svg className="mx-auto h-20 w-20 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h2 className="text-3xl md:text-4xl font-black text-gray-900 dark:text-white mb-4">
+              ¡Cita Confirmada!
+            </h2>
+            <p className="text-lg text-gray-600 dark:text-zinc-400 mb-8 max-w-md">
+              Tu cita ha sido agendada correctamente. Recibirás un correo de confirmación con los detalles.
+            </p>
+            <div className="bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-6 mb-8 max-w-lg w-full border-2 border-zinc-200 dark:border-border-dark">
+              <div className="text-left space-y-3">
+                <div className="flex items-start gap-3">
+                  <span className="material-symbols-outlined text-primary mt-0.5">build</span>
+                  <div>
+                    <p className="text-xs text-gray-500 dark:text-zinc-500 uppercase tracking-wider font-bold">Servicio</p>
+                    <p className="text-base font-semibold text-gray-900 dark:text-white">{selectedService}</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <span className="material-symbols-outlined text-primary mt-0.5">event</span>
+                  <div>
+                    <p className="text-xs text-gray-500 dark:text-zinc-500 uppercase tracking-wider font-bold">Fecha</p>
+                    <p className="text-base font-semibold text-gray-900 dark:text-white">
+                      {fechaSeleccionada?.toLocaleDateString('es-ES', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <span className="material-symbols-outlined text-primary mt-0.5">schedule</span>
+                  <div>
+                    <p className="text-xs text-gray-500 dark:text-zinc-500 uppercase tracking-wider font-bold">Hora</p>
+                    <p className="text-base font-semibold text-gray-900 dark:text-white">{horaSeleccionada}</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <span className="material-symbols-outlined text-primary mt-0.5">directions_car</span>
+                  <div>
+                    <p className="text-xs text-gray-500 dark:text-zinc-500 uppercase tracking-wider font-bold">Vehículo</p>
+                    <p className="text-base font-semibold text-gray-900 dark:text-white">{vehiculo}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <a 
+                href={message.eventLink} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 border-2 border-primary text-primary hover:bg-primary hover:text-white rounded-xl transition-colors font-bold"
+              >
+                <span className="material-symbols-outlined">event</span>
+                Ver en Google Calendar
+              </a>
+              <button
+                onClick={() => {
+                  setCurrentStep(1);
+                  setSelectedService(null);
+                  setFechaSeleccionada(null);
+                  setHoraSeleccionada(null);
+                  setVehiculo('');
+                  setNombre('');
+                  setTelefono('');
+                  setMessage({ type: '', text: '' });
+                }}
+                className="px-6 py-3 bg-primary text-white rounded-xl hover:bg-red-700 transition-colors font-bold"
+              >
+                Agendar Otra Cita
+              </button>
+            </div>
+          </div>
+        )}
+
         {/* Step 1: Selección de servicio */}
-        {currentStep === 1 && (
+        {currentStep === 1 && !message.eventLink && (
           <div className="p-6 md:p-8 flex-1 flex flex-col">
             <div className="mb-4">
               <h4 className="text-xl md:text-2xl font-black mb-1">Paso 1: Selecciona un Servicio</h4>
@@ -303,7 +411,7 @@ const CalendarioCitas = () => {
         )}
 
         {/* Step 2: Fecha */}
-        {currentStep === 2 && (
+        {currentStep === 2 && !message.eventLink && (
           <div className="p-3 md:p-6 flex-1 flex flex-col">
             <div className="mb-2 flex items-center justify-between">
               <div>
@@ -386,7 +494,7 @@ const CalendarioCitas = () => {
         )}
 
         {/* Step 3: Hora */}
-        {currentStep === 3 && (
+        {currentStep === 3 && !message.eventLink && (
           <div className="p-4 md:p-6 flex-1 flex flex-col">
             <div className="mb-3 flex items-center justify-between">
               <div>
@@ -400,23 +508,39 @@ const CalendarioCitas = () => {
             <div className="flex-1 flex items-center justify-center">
               {/* Horas */}
               <div className="space-y-3 w-full max-w-md">
-                <p className="text-xs font-bold uppercase tracking-widest text-zinc-500 text-center">Horas Disponibles para {selectedDate.toLocaleDateString('es-ES', { day: 'numeric', month: 'long' })}</p>
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-                  {horarios.map((hora) => (
-                    <button
-                      key={hora}
-                      type="button"
-                      onClick={() => setSelectedTime(hora)}
-                      className={`py-3 text-sm border rounded-lg font-bold transition-all ${
-                        selectedTime === hora
-                          ? 'border-primary text-primary bg-primary/5'
-                          : 'border-zinc-200 dark:border-border-dark hover:border-primary'
-                      }`}
-                    >
-                      {hora}
-                    </button>
-                  ))}
-                </div>
+                <p className="text-xs font-bold uppercase tracking-widest text-zinc-500 text-center">
+                  {loadingAvailability ? 'Comprobando disponibilidad...' : `Horas Disponibles para ${selectedDate.toLocaleDateString('es-ES', { day: 'numeric', month: 'long' })}`}
+                </p>
+                {loadingAvailability ? (
+                  <div className="flex justify-center py-8">
+                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                    {(horariosDisponibles.length > 0 ? horariosDisponibles : horarios.map(h => ({ hora: h, available: true }))).map(({ hora, available }) => (
+                      <button
+                        key={hora}
+                        type="button"
+                        onClick={() => available && setSelectedTime(hora)}
+                        disabled={!available}
+                        className={`py-3 text-sm border rounded-lg font-bold transition-all relative ${
+                          !available
+                            ? 'border-zinc-200 dark:border-border-dark bg-zinc-100 dark:bg-zinc-900 text-zinc-400 cursor-not-allowed opacity-50'
+                            : selectedTime === hora
+                            ? 'border-primary text-primary bg-primary/5'
+                            : 'border-zinc-200 dark:border-border-dark hover:border-primary'
+                        }`}
+                      >
+                        {hora}
+                        {!available && (
+                          <span className="absolute top-1 right-1 text-xs text-red-500">
+                            <span className="material-symbols-outlined text-sm">block</span>
+                          </span>
+                        )}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
             <div className="mt-3 flex justify-end">
@@ -433,7 +557,7 @@ const CalendarioCitas = () => {
         )}
 
         {/* Step 4: Confirmar */}
-        {currentStep === 4 && (
+        {currentStep === 4 && !message.eventLink && (
           <div className="p-4 md:p-6 flex-1 flex flex-col">
             <div className="mb-3 flex items-center justify-between">
               <div>
