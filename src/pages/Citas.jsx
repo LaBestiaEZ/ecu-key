@@ -11,7 +11,6 @@ const Citas = () => {
         title="Reserva tu Cita Online - Reprogramación ECU y Llaves | Ecu Key Murcia"
         description="Agenda tu cita online para servicios de reprogramación ECU y llaves en Murcia. Sistema de reservas fácil y rápido. Elige tu fecha y horario preferido. Confirmación inmediata."
         keywords="cita repro ECU Murcia, reserva online chip tuning, agendar cita programación llaves, booking reprogramación"
-        canonical="https://ecu-key.es/citas"
       />
       <div className="relative flex min-h-screen flex-col overflow-x-hidden carbon-pattern">
       <main className="flex-1 max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8 w-full">

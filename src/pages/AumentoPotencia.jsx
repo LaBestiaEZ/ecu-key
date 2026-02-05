@@ -9,7 +9,6 @@ const AumentoPotencia = () => {
         title="Repro ECU - Aumento de Potencia y Chip Tuning en Murcia | Ecu Key"
         description="Repro profesional y chip tuning en Murcia. Reprogramación ECU stage 1, stage 2 y stage 3. Mejora rendimiento, par motor y respuesta del acelerador. Garantía incluida."
         keywords="repro ECU Murcia, repro coche, chip tuning Murcia, aumento potencia coche, reprogramación ECU, stage 1, stage 2, stage 3, remapeo motor, optimización ECU, mejora rendimiento Murcia, repro motor"
-        canonical="https://ecu-key.es/servicios/aumento-potencia"
       />
       <div className="relative flex min-h-screen flex-col overflow-x-hidden carbon-pattern">
         <main className="flex-1">

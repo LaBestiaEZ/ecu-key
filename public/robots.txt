@@ -4,7 +4,7 @@ Allow: /
 Disallow: /api/
 
 # Sitemap
-Sitemap: https://ecu-key.es/sitemap.xml
+Sitemap: https://www.ecu-key.es/sitemap.xml
 
 # Crawl-delay for polite bots
 Crawl-delay: 0

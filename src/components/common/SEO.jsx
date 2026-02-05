@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom';
 
 const SEO = ({ title, description, keywords, canonical }) => {
   const location = useLocation();
-  const baseUrl = 'https://ecu-key.es';
+  const baseUrl = 'https://www.ecu-key.es';
   
   useEffect(() => {
     // Update title

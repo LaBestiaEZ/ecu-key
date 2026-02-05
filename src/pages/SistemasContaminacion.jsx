@@ -9,7 +9,6 @@ const SistemasContaminacion = () => {
         title="Repro ECU - Soluciones Anticontaminación Competición Murcia | Ecu Key"
         description="Repro profesional para vehículos de competición. Soluciones anticontaminación y optimización de sistemas. Mejora del rendimiento. Servicio especializado en Murcia."
         keywords="repro competición Murcia, soluciones anticontaminación, repro ECU competición, optimización motor, stage 1 stage 2 stage 3, chip tuning Murcia, preparación vehículos competición, repro profesional Murcia"
-        canonical="https://ecu-key.es/servicios/sistemas-contaminacion"
       />
       <div className="relative flex min-h-screen flex-col overflow-x-hidden carbon-pattern">
         <main className="flex-1">
