@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useState } from 'react';
 import logo from '../../assets/logo.svg';
+import UserMenu from '../auth/UserMenu';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -33,10 +34,10 @@ const Header = () => {
             Ecu Key <span className="text-primary">Murcia</span>
           </h1>
         </Link>
-        
-        <nav className="hidden md:flex items-center gap-10">
-          <Link 
-            className="text-sm font-bold uppercase tracking-widest hover:text-primary transition-colors" 
+
+        <nav className="hidden md:flex items-center gap-8">
+          <Link
+            className="text-sm font-bold uppercase tracking-widest hover:text-primary transition-colors"
             to="/"
             onClick={handleHomeClick}
           >
@@ -51,10 +52,10 @@ const Header = () => {
           <Link className="text-sm font-bold uppercase tracking-widest hover:text-primary transition-colors" to="/contacto">
             Contacto
           </Link>
-          
+          <UserMenu />
         </nav>
-        
-        <button 
+
+        <button
           className="md:hidden"
           onClick={toggleMenu}
           aria-label="Toggle menu"
@@ -75,29 +76,29 @@ const Header = () => {
         ${isMenuOpen ? 'max-h-64 opacity-100' : 'max-h-0 opacity-0 overflow-hidden'}
       `}>
         <div className="flex flex-col gap-4 px-6 py-6">
-          <Link 
-            className="text-sm font-bold uppercase tracking-widest hover:text-primary transition-colors" 
+          <Link
+            className="text-sm font-bold uppercase tracking-widest hover:text-primary transition-colors"
             to="/"
             onClick={handleHomeClick}
           >
             Inicio
           </Link>
-          <Link 
-            className="text-sm font-bold uppercase tracking-widest hover:text-primary transition-colors" 
+          <Link
+            className="text-sm font-bold uppercase tracking-widest hover:text-primary transition-colors"
             to="/servicios"
             onClick={closeMenu}
           >
             Servicios
           </Link>
-          <Link 
-            className="text-sm font-bold uppercase tracking-widest hover:text-primary transition-colors" 
+          <Link
+            className="text-sm font-bold uppercase tracking-widest hover:text-primary transition-colors"
             to="/citas"
             onClick={closeMenu}
           >
             Citas
           </Link>
-          <Link 
-            className="text-sm font-bold uppercase tracking-widest hover:text-primary transition-colors" 
+          <Link
+            className="text-sm font-bold uppercase tracking-widest hover:text-primary transition-colors"
             to="/contacto"
             onClick={closeMenu}
           >

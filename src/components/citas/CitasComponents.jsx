@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, useContext } from 'react';
+import { useAuth } from '../../context/AuthContext';
 
 const ServicioCard = ({ icon, titulo, descripcion, logos, variant = 'default', onClick }) => {
   return (
@@ -10,10 +11,10 @@ const ServicioCard = ({ icon, titulo, descripcion, logos, variant = 'default', o
           {logos && (
             <div className="flex gap-1 opacity-60">
               {logos.map((logo, index) => (
-                <img 
+                <img
                   key={index}
-                  alt="Brand logo" 
-                  className="w-5 h-5 grayscale group-hover:grayscale-0 transition-all" 
+                  alt="Brand logo"
+                  className="w-5 h-5 grayscale group-hover:grayscale-0 transition-all"
                   src={logo}
                 />
               ))}
@@ -54,8 +55,8 @@ const Opinion = ({ texto, nombre, vehiculo, avatar }) => {
     <div className="bg-white dark:bg-card-dark p-4 rounded-xl border border-zinc-200 dark:border-border-dark italic text-sm">
       <p className="mb-3">"{texto}"</p>
       <div className="flex items-center gap-3 not-italic">
-        <div 
-          className="w-8 h-8 rounded-full bg-slate-300" 
+        <div
+          className="w-8 h-8 rounded-full bg-slate-300"
           style={{ backgroundImage: `url('${avatar}')`, backgroundSize: 'cover' }}
         />
         <div>
@@ -68,13 +69,15 @@ const Opinion = ({ texto, nombre, vehiculo, avatar }) => {
 };
 
 const CalendarioCitas = () => {
+  const { user, isAuthenticated } = useAuth();
   const [currentStep, setCurrentStep] = useState(1);
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [selectedTime, setSelectedTime] = useState('09:00');
   const [selectedService, setSelectedService] = useState('Duplicado de Llaves');
   const [vehiculo, setVehiculo] = useState('');
-  const [nombre, setNombre] = useState('');
+  const [nombre, setNombre] = useState(user?.name || '');
+  const [email, setEmail] = useState(user?.email || '');
   const [telefono, setTelefono] = useState('');
   const [loading, setLoading] = useState(false);
   const [loadingAvailability, setLoadingAvailability] = useState(false);
@@ -101,9 +104,9 @@ const CalendarioCitas = () => {
     const lastDay = new Date(year, month + 1, 0);
     const daysInMonth = lastDay.getDate();
     const startingDayOfWeek = firstDay.getDay();
-    
+
     const days = [];
-    
+
     // Días del mes anterior (grises)
     const prevMonthLastDay = new Date(year, month, 0).getDate();
     const prevMonthDays = startingDayOfWeek === 0 ? 6 : startingDayOfWeek - 1;
@@ -114,7 +117,7 @@ const CalendarioCitas = () => {
         date: new Date(year, month - 1, prevMonthLastDay - i + 1)
       });
     }
-    
+
     // Días del mes actual
     for (let i = 1; i <= daysInMonth; i++) {
       days.push({
@@ -123,7 +126,7 @@ const CalendarioCitas = () => {
         date: new Date(year, month, i)
       });
     }
-    
+
     // Días del mes siguiente (grises)
     const remainingDays = 42 - days.length; // 6 semanas * 7 días
     for (let i = 1; i <= remainingDays; i++) {
@@ -133,14 +136,14 @@ const CalendarioCitas = () => {
         date: new Date(year, month + 1, i)
       });
     }
-    
+
     return days;
   };
 
   const isSameDay = (date1, date2) => {
     return date1.getDate() === date2.getDate() &&
-           date1.getMonth() === date2.getMonth() &&
-           date1.getFullYear() === date2.getFullYear();
+      date1.getMonth() === date2.getMonth() &&
+      date1.getFullYear() === date2.getFullYear();
   };
 
   const isPastDate = (date) => {
@@ -156,11 +159,11 @@ const CalendarioCitas = () => {
     const [hours, minutes] = timeStr.split(':').map(Number);
     const slotDateTime = new Date(date);
     slotDateTime.setHours(hours, minutes, 0, 0);
-    
+
     // Calcular 6 horas desde ahora
     const now = new Date();
     const minimumDateTime = new Date(now.getTime() + 6 * 60 * 60 * 1000);
-    
+
     return slotDateTime < minimumDateTime;
   };
 
@@ -209,8 +212,8 @@ const CalendarioCitas = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
-    if (!vehiculo || !nombre || !telefono) {
+
+    if (!vehiculo || !nombre || !telefono || !email) {
       setMessage({ type: 'error', text: 'Por favor completa todos los campos' });
       return;
     }
@@ -227,6 +230,7 @@ const CalendarioCitas = () => {
           hora: selectedTime,
           vehiculo,
           nombre,
+          email,
           telefono,
           servicio: selectedService
         })
@@ -235,8 +239,8 @@ const CalendarioCitas = () => {
       const data = await response.json();
 
       if (response.ok) {
-        setMessage({ 
-          type: 'success', 
+        setMessage({
+          type: 'success',
           text: '¡Cita confirmada con éxito!',
           eventLink: data.eventLink
         });
@@ -274,22 +278,19 @@ const CalendarioCitas = () => {
               { number: 4, label: 'Confirmar' }
             ].map((step, index) => (
               <div key={step.number} className="flex flex-col items-center gap-2 relative flex-1">
-                <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold z-10 ${
-                  currentStep >= step.number 
-                    ? 'bg-primary text-white' 
-                    : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-500'
-                }`}>
+                <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold z-10 ${currentStep >= step.number
+                  ? 'bg-primary text-white'
+                  : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-500'
+                  }`}>
                   {step.number}
                 </div>
-                <span className={`text-xs font-bold uppercase tracking-wider ${
-                  currentStep >= step.number ? 'text-primary' : 'text-zinc-500'
-                }`}>
+                <span className={`text-xs font-bold uppercase tracking-wider ${currentStep >= step.number ? 'text-primary' : 'text-zinc-500'
+                  }`}>
                   {step.label}
                 </span>
                 {index < 3 && (
-                  <div className={`absolute top-5 left-[60%] w-full h-[2px] hidden sm:block ${
-                    currentStep > step.number ? 'bg-primary' : 'bg-zinc-200 dark:bg-zinc-800'
-                  }`}></div>
+                  <div className={`absolute top-5 left-[60%] w-full h-[2px] hidden sm:block ${currentStep > step.number ? 'bg-primary' : 'bg-zinc-200 dark:bg-zinc-800'
+                    }`}></div>
                 )}
               </div>
             ))}
@@ -345,9 +346,9 @@ const CalendarioCitas = () => {
               </div>
             </div>
             <div className="flex flex-col sm:flex-row gap-4">
-              <a 
-                href={message.eventLink} 
-                target="_blank" 
+              <a
+                href={message.eventLink}
+                target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 border-2 border-primary text-primary hover:bg-primary hover:text-white rounded-xl transition-colors font-bold"
               >
@@ -390,15 +391,13 @@ const CalendarioCitas = () => {
                 <button
                   key={servicio.id}
                   onClick={() => setSelectedService(servicio.titulo)}
-                  className={`text-left p-3 rounded-2xl transition-all relative ${
-                    selectedService === servicio.titulo
-                      ? 'bg-zinc-50 dark:bg-background-dark border-2 border-primary'
-                      : 'bg-white dark:bg-card-dark border-2 border-zinc-100 dark:border-border-dark hover:border-primary/50'
-                  }`}
+                  className={`text-left p-3 rounded-2xl transition-all relative ${selectedService === servicio.titulo
+                    ? 'bg-zinc-50 dark:bg-background-dark border-2 border-primary'
+                    : 'bg-white dark:bg-card-dark border-2 border-zinc-100 dark:border-border-dark hover:border-primary/50'
+                    }`}
                 >
-                  <span className={`material-symbols-outlined text-3xl mb-2 block ${
-                    selectedService === servicio.titulo ? 'text-primary' : 'text-zinc-400'
-                  }`}>
+                  <span className={`material-symbols-outlined text-3xl mb-2 block ${selectedService === servicio.titulo ? 'text-primary' : 'text-zinc-400'
+                    }`}>
                     {servicio.icon}
                   </span>
                   <h5 className="text-sm font-bold mb-1">{servicio.titulo}</h5>
@@ -441,14 +440,14 @@ const CalendarioCitas = () => {
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-sm capitalize">{monthNames[currentMonth.getMonth()]} {currentMonth.getFullYear()}</span>
                   <div className="flex gap-2">
-                    <button 
+                    <button
                       type="button"
                       onClick={handlePrevMonth}
                       className="p-1 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded"
                     >
                       <span className="material-symbols-outlined">chevron_left</span>
                     </button>
-                    <button 
+                    <button
                       type="button"
                       onClick={handleNextMonth}
                       className="p-1 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded"
@@ -457,34 +456,33 @@ const CalendarioCitas = () => {
                     </button>
                   </div>
                 </div>
-                
+
                 <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-zinc-500 mb-1">
                   <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
                 </div>
-                
+
                 <div className="grid grid-cols-7 gap-1">
                   {calendarDays.map((dayInfo, index) => {
                     const isSelected = isSameDay(dayInfo.date, selectedDate);
                     const isPast = isPastDate(dayInfo.date);
                     const isToday = isSameDay(dayInfo.date, new Date());
-                    
+
                     return (
                       <button
                         key={index}
                         type="button"
                         onClick={() => handleDateClick(dayInfo.date)}
                         disabled={isPast}
-                        className={`aspect-square text-xs flex items-center justify-center rounded-lg transition-all ${
-                          !dayInfo.isCurrentMonth
-                            ? 'text-zinc-400 opacity-30'
-                            : isPast
+                        className={`aspect-square text-xs flex items-center justify-center rounded-lg transition-all ${!dayInfo.isCurrentMonth
+                          ? 'text-zinc-400 opacity-30'
+                          : isPast
                             ? 'text-zinc-400 opacity-50 cursor-not-allowed'
                             : isSelected
-                            ? 'bg-primary text-white font-bold ring-2 ring-primary/20'
-                            : isToday
-                            ? 'bg-slate-100 dark:bg-zinc-800 font-bold'
-                            : 'hover:bg-slate-100 dark:hover:bg-zinc-800'
-                        }`}
+                              ? 'bg-primary text-white font-bold ring-2 ring-primary/20'
+                              : isToday
+                                ? 'bg-slate-100 dark:bg-zinc-800 font-bold'
+                                : 'hover:bg-slate-100 dark:hover:bg-zinc-800'
+                          }`}
                       >
                         {dayInfo.day}
                       </button>
@@ -533,20 +531,19 @@ const CalendarioCitas = () => {
                     {(horariosDisponibles.length > 0 ? horariosDisponibles : horarios.map(h => ({ hora: h, available: true }))).map(({ hora, available }) => {
                       const isTooSoon = isTimeSlotTooSoon(selectedDate, hora);
                       const isDisabled = !available || isTooSoon;
-                      
+
                       return (
                         <button
                           key={hora}
                           type="button"
                           onClick={() => !isDisabled && setSelectedTime(hora)}
                           disabled={isDisabled}
-                          className={`py-3 text-sm border rounded-lg font-bold transition-all relative ${
-                            isDisabled
-                              ? 'border-zinc-200 dark:border-border-dark bg-zinc-100 dark:bg-zinc-900 text-zinc-400 cursor-not-allowed opacity-50'
-                              : selectedTime === hora
+                          className={`py-3 text-sm border rounded-lg font-bold transition-all relative ${isDisabled
+                            ? 'border-zinc-200 dark:border-border-dark bg-zinc-100 dark:bg-zinc-900 text-zinc-400 cursor-not-allowed opacity-50'
+                            : selectedTime === hora
                               ? 'border-primary text-primary bg-primary/5'
                               : 'border-zinc-200 dark:border-border-dark hover:border-primary'
-                          }`}
+                            }`}
                         >
                           {hora}
                           {!available && (
@@ -616,6 +613,17 @@ const CalendarioCitas = () => {
                   />
                 </div>
                 <div className="space-y-1">
+                  <label className="text-xs font-bold text-slate-700 dark:text-zinc-300">Email (para confirmación)</label>
+                  <input
+                    className="w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-border-dark rounded-xl px-3 py-2 text-sm focus:ring-primary focus:border-primary transition-all"
+                    placeholder="tu@email.com"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                  />
+                </div>
+                <div className="space-y-1">
                   <label className="text-xs font-bold text-slate-700 dark:text-zinc-300">Teléfono de Contacto</label>
                   <input
                     className="w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-border-dark rounded-xl px-3 py-2 text-sm focus:ring-primary focus:border-primary transition-all"
@@ -654,17 +662,16 @@ const CalendarioCitas = () => {
               </div>
 
               {message.text && (
-                <div className={`p-3 rounded-lg text-sm ${
-                  message.type === 'success' 
-                    ? 'bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-400' 
-                    : 'bg-red-100 text-red-800 dark:bg-red-900/20 dark:text-red-400'
-                }`}>
+                <div className={`p-3 rounded-lg text-sm ${message.type === 'success'
+                  ? 'bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-400'
+                  : 'bg-red-100 text-red-800 dark:bg-red-900/20 dark:text-red-400'
+                  }`}>
                   {message.text}
                 </div>
               )}
-              
+
               <div className="flex justify-end mt-auto">
-                <button 
+                <button
                   type="submit"
                   disabled={loading}
                   className="bg-primary text-white px-8 py-3 rounded-xl font-black text-sm shadow-xl shadow-primary/40 hover:scale-[1.01] active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
@@ -678,8 +685,8 @@ const CalendarioCitas = () => {
 
         {/* Progress bar */}
         <div className="h-1 w-full bg-zinc-100 dark:bg-zinc-800">
-          <div 
-            className="h-full bg-primary transition-all duration-500" 
+          <div
+            className="h-full bg-primary transition-all duration-500"
             style={{ width: `${(currentStep / 4) * 100}%` }}
           ></div>
         </div>
