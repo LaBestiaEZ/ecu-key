@@ -38,6 +38,10 @@
   ],
   "rewrites": [
     {
+      "source": "/qr/:id",
+      "destination": "/api/qr?id=:id"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
