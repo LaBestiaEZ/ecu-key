@@ -5,6 +5,8 @@ const SistemasAnticontaminacion = () => {
         <img
           alt="Sistema de escape deportivo"
           className="w-full h-full object-cover"
+          loading="lazy"
+          decoding="async"
           src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkGFWlPxm77-QDVpATxS1EQIZnG2x3MpHCtx0BVYTNDBIlDgsggm7IXQq4OuHUAwUHHsOMuV8jac4Q8-qNAQ68vuj-xVRnB4pXk5kRxz07Bd1cksvdyG7waa_BmxGbnLc2Q8F5TyQNpYWAj2ZUyqF-TRNOJR4Wn9AEASSJOGyPLXoDNLP2FZ-9yRlTCzb2un66RQAlr8c5BXFd2YNuy3j9mjmJsxD9gPeuB3PwaFhpzCvQeJk_RX5De3Tbaho1cQfoPgIIOoC_F8r0"
         />
         <div className="absolute inset-0 bg-gradient-to-l from-[#0d0d0d] via-transparent to-transparent"></div>

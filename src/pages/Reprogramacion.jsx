@@ -7,7 +7,7 @@ const Reprogramacion = () => {
     <>
       <SEO 
         title="Programación de Llaves de Coche en Murcia | Ecu Key"
-        description="Especialistas en programación y duplicado de llaves de coche en Murcia. Codificación de mandos a distancia, llaves con chip transponder. Servicio rápido y profesional. Todas las marcas."
+        description="Programacion y duplicado de llaves de coche en Murcia. Codificacion de mandos y llaves con chip para multiples marcas."
         keywords="programación llaves coche Murcia, codificación mandos, duplicado llaves con chip, transponder, llaves inteligentes, llave proximidad, programación llaves Murcia, cerrajero llaves coche"
       />
       <div className="relative flex min-h-screen flex-col overflow-x-hidden carbon-pattern">

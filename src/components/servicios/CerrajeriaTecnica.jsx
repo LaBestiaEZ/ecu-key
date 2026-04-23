@@ -45,6 +45,8 @@ const CerrajeriaTecnica = () => {
                 <img
                   alt={servicio.alt}
                   className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 scale-110 group-hover:scale-100"
+                  loading="lazy"
+                  decoding="async"
                   src={servicio.imagen}
                 />
               </div>

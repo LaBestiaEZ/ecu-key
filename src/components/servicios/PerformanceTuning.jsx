@@ -5,6 +5,8 @@ const PerformanceTuning = () => {
         <img
           alt="Engine bay detail"
           className="w-full h-full object-cover"
+          loading="lazy"
+          decoding="async"
           src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=1200&h=800&fit=crop"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0d0d0d] via-transparent to-transparent"></div>

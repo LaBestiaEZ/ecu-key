@@ -83,6 +83,7 @@ const MiPanel = () => {
                 <SEO
                     title="Mi Panel - Iniciar Sesión | Ecu Key Murcia"
                     description="Accede a tu panel personal para gestionar tus citas en ECU Key Murcia"
+                    noIndex
                 />
                 <div className="min-h-screen flex items-center justify-center carbon-pattern px-4">
                     <div className="bg-card-dark border border-border-dark rounded-3xl p-8 max-w-md w-full text-center">
@@ -114,6 +115,7 @@ const MiPanel = () => {
             <SEO
                 title="Mi Panel - Mis Citas | Ecu Key Murcia"
                 description="Gestiona tus citas en ECU Key Murcia"
+                noIndex
             />
             <div className="min-h-screen carbon-pattern">
                 <main className="max-w-4xl mx-auto px-4 py-8 sm:px-6 lg:px-8">

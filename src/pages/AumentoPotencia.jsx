@@ -7,7 +7,7 @@ const AumentoPotencia = () => {
     <>
       <SEO 
         title="Repro ECU - Aumento de Potencia y Chip Tuning en Murcia | Ecu Key"
-        description="Repro profesional y chip tuning en Murcia. Reprogramación ECU stage 1, stage 2 y stage 3. Mejora rendimiento, par motor y respuesta del acelerador. Garantía incluida."
+        description="Chip tuning y reprogramacion ECU en Murcia para mejorar potencia y respuesta del motor con enfoque en fiabilidad."
         keywords="repro ECU Murcia, repro coche, chip tuning Murcia, aumento potencia coche, reprogramación ECU, stage 1, stage 2, stage 3, remapeo motor, optimización ECU, mejora rendimiento Murcia, repro motor"
       />
       <div className="relative flex min-h-screen flex-col overflow-x-hidden carbon-pattern">

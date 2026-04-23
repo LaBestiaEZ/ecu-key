@@ -7,7 +7,7 @@ const SistemasContaminacion = () => {
     <>
       <SEO 
         title="Repro ECU - Soluciones Anticontaminación Competición Murcia | Ecu Key"
-        description="Repro profesional para vehículos de competición. Soluciones anticontaminación y optimización de sistemas. Mejora del rendimiento. Servicio especializado en Murcia."
+        description="Soluciones tecnicas de anticontaminacion para vehiculos de competicion en Murcia con optimizacion de sistemas y diagnostico experto."
         keywords="repro competición Murcia, soluciones anticontaminación, repro ECU competición, optimización motor, stage 1 stage 2 stage 3, chip tuning Murcia, preparación vehículos competición, repro profesional Murcia"
       />
       <div className="relative flex min-h-screen flex-col overflow-x-hidden carbon-pattern">

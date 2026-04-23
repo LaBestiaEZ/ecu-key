@@ -443,14 +443,16 @@ const CalendarioCitas = () => {
                     <button
                       type="button"
                       onClick={handlePrevMonth}
-                      className="p-1 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded"
+                      className="p-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded"
+                      aria-label="Mes anterior"
                     >
                       <span className="material-symbols-outlined">chevron_left</span>
                     </button>
                     <button
                       type="button"
                       onClick={handleNextMonth}
-                      className="p-1 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded"
+                      className="p-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded"
+                      aria-label="Mes siguiente"
                     >
                       <span className="material-symbols-outlined">chevron_right</span>
                     </button>
@@ -473,6 +475,7 @@ const CalendarioCitas = () => {
                         type="button"
                         onClick={() => handleDateClick(dayInfo.date)}
                         disabled={isPast}
+                        aria-label={`Seleccionar ${dayInfo.date.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}`}
                         className={`aspect-square text-xs flex items-center justify-center rounded-lg transition-all ${!dayInfo.isCurrentMonth
                           ? 'text-zinc-400 opacity-30'
                           : isPast
@@ -588,49 +591,57 @@ const CalendarioCitas = () => {
                 <span className="material-symbols-outlined text-sm">arrow_back</span> Volver
               </button>
             </div>
-            <form onSubmit={handleSubmit} className="space-y-3 flex-1 flex flex-col">
+            <form onSubmit={handleSubmit} className="space-y-3 flex-1 flex flex-col" aria-busy={loading}>
               <div className="grid grid-cols-1 gap-2">
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-slate-700 dark:text-zinc-300">Vehículo (Marca y Modelo)</label>
+                  <label htmlFor="cita-vehiculo" className="text-xs font-bold text-slate-700 dark:text-zinc-300">Vehículo (Marca y Modelo)</label>
                   <input
-                    className="w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-border-dark rounded-xl px-3 py-2 text-sm focus:ring-primary focus:border-primary transition-all"
+                    id="cita-vehiculo"
+                    className="w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-border-dark rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-primary/60 focus:ring-offset-1 focus:ring-offset-zinc-900 focus:border-primary transition-all"
                     placeholder="Ej: Audi A4 2021"
                     type="text"
                     value={vehiculo}
                     onChange={(e) => setVehiculo(e.target.value)}
+                    autoComplete="organization-title"
                     required
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-slate-700 dark:text-zinc-300">Nombre Completo</label>
+                  <label htmlFor="cita-nombre" className="text-xs font-bold text-slate-700 dark:text-zinc-300">Nombre Completo</label>
                   <input
-                    className="w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-border-dark rounded-xl px-3 py-2 text-sm focus:ring-primary focus:border-primary transition-all"
+                    id="cita-nombre"
+                    className="w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-border-dark rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-primary/60 focus:ring-offset-1 focus:ring-offset-zinc-900 focus:border-primary transition-all"
                     placeholder="Tu nombre"
                     type="text"
                     value={nombre}
                     onChange={(e) => setNombre(e.target.value)}
+                    autoComplete="name"
                     required
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-slate-700 dark:text-zinc-300">Email (para confirmación)</label>
+                  <label htmlFor="cita-email" className="text-xs font-bold text-slate-700 dark:text-zinc-300">Email (para confirmación)</label>
                   <input
-                    className="w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-border-dark rounded-xl px-3 py-2 text-sm focus:ring-primary focus:border-primary transition-all"
+                    id="cita-email"
+                    className="w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-border-dark rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-primary/60 focus:ring-offset-1 focus:ring-offset-zinc-900 focus:border-primary transition-all"
                     placeholder="tu@email.com"
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
+                    autoComplete="email"
                     required
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-slate-700 dark:text-zinc-300">Teléfono de Contacto</label>
+                  <label htmlFor="cita-telefono" className="text-xs font-bold text-slate-700 dark:text-zinc-300">Teléfono de Contacto</label>
                   <input
-                    className="w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-border-dark rounded-xl px-3 py-2 text-sm focus:ring-primary focus:border-primary transition-all"
+                    id="cita-telefono"
+                    className="w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-border-dark rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-primary/60 focus:ring-offset-1 focus:ring-offset-zinc-900 focus:border-primary transition-all"
                     placeholder="+34 600 000 000"
                     type="tel"
                     value={telefono}
                     onChange={(e) => setTelefono(e.target.value)}
+                    autoComplete="tel"
                     required
                   />
                 </div>

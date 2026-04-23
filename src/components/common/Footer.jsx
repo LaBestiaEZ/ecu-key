@@ -12,7 +12,7 @@ const Footer = () => {
                         <h2 className="text-xl font-black uppercase italic">Ecu Key <span className="text-primary">Murcia</span>
                         </h2>
                     </div>
-                    <p className="text-slate-500 max-w-sm">Centro líder en cerrajería automotriz y reprogramación ECU en
+                    <p className="text-slate-300 max-w-sm">Centro líder en cerrajería automotriz y reprogramación ECU en
                         Murcia. Especialistas en rendimiento y seguridad para vehículos europeos y nacionales.</p>
                     <div className="flex flex-col gap-4">
                         <a href="tel:+34611437552" className="flex gap-4 items-center hover:text-primary transition-colors group">
@@ -29,7 +29,7 @@ const Footer = () => {
                             href="https://wa.me/34611437552" 
                             target="_blank" 
                             rel="noopener noreferrer"
-                            className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center transition-all group"
+                            className="w-12 h-12 md:w-10 md:h-10 rounded-full bg-white/5 flex items-center justify-center transition-all group"
                             aria-label="WhatsApp"
                         >
                             <svg className="w-5 h-5 fill-current text-slate-400 group-hover:text-primary transition-colors" viewBox="0 0 24 24">
@@ -40,7 +40,7 @@ const Footer = () => {
                             href="https://instagram.com/ecukey.murcia" 
                             target="_blank" 
                             rel="noopener noreferrer"
-                            className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center transition-all group"
+                            className="w-12 h-12 md:w-10 md:h-10 rounded-full bg-white/5 flex items-center justify-center transition-all group"
                             aria-label="Instagram"
                         >
                             <svg className="w-5 h-5 fill-current text-slate-400 group-hover:text-primary transition-colors" viewBox="0 0 24 24">
@@ -51,7 +51,7 @@ const Footer = () => {
                             href="https://tiktok.com/@ecukey.murcia" 
                             target="_blank" 
                             rel="noopener noreferrer"
-                            className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center transition-all group"
+                            className="w-12 h-12 md:w-10 md:h-10 rounded-full bg-white/5 flex items-center justify-center transition-all group"
                             aria-label="TikTok"
                         >
                             <svg className="w-5 h-5 fill-current text-slate-400 group-hover:text-primary transition-colors" viewBox="0 0 24 24">
@@ -62,7 +62,7 @@ const Footer = () => {
                 </div>
                 <div className="space-y-4">
                     <h4 className="font-black uppercase tracking-widest text-sm text-primary">Ubicación</h4>
-                    <p className="text-slate-500">Servicio a domicilio<br />Murcia, España</p>
+                    <p className="text-slate-300">Servicio a domicilio<br />Murcia, España</p>
                    
                     <div className="w-full h-48 rounded-lg overflow-hidden border border-white/10">
                        <iframe 
@@ -78,7 +78,7 @@ const Footer = () => {
                 </div>
                 <div className="space-y-4">
                     <h4 className="font-black uppercase tracking-widest text-sm text-primary">Horario</h4>
-                    <ul className="text-slate-500 space-y-2">
+                    <ul className="text-slate-300 space-y-2">
                         <li className="flex justify-between"><span>Lun - Jue:</span> <span>08:00 - 20:00</span></li>
                         <li className="flex justify-between"><span>Vie - Sáb:</span> <span>08:00 - 17:00</span></li>
                         <li className="flex justify-between"><span>Dom:</span> <span className="text-primary/50">Cerrado</span>
@@ -87,7 +87,7 @@ const Footer = () => {
                 </div>
             </div>
             <div
-                className="max-w-[1200px] mx-auto mt-16 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-bold text-slate-600 uppercase tracking-widest">
+                className="max-w-[1200px] mx-auto mt-16 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-bold text-slate-400 uppercase tracking-widest">
                 <p>© 2026 ECU KEY MURCIA. TODOS LOS DERECHOS RESERVADOS.</p>
                 <div className="flex gap-6">
                     <a className="hover:text-primary transition-colors" href="#">Política de Privacidad</a>

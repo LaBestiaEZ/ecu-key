@@ -57,55 +57,62 @@ const ContactoForm = () => {
       <form onSubmit={handleSubmit} className="space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-2">
-            <label className="text-xs font-black uppercase tracking-widest text-slate-500">
+            <label htmlFor="contacto-nombre" className="text-xs font-black uppercase tracking-widest text-slate-500">
               Nombre Completo
             </label>
             <input
+              id="contacto-nombre"
               name="nombre"
               value={formData.nombre}
               onChange={handleChange}
               className="w-full input-dark rounded-xl py-4 px-5"
               placeholder="Tu nombre..."
               type="text"
+              autoComplete="name"
               required
             />
           </div>
           <div className="space-y-2">
-            <label className="text-xs font-black uppercase tracking-widest text-slate-500">
+            <label htmlFor="contacto-email" className="text-xs font-black uppercase tracking-widest text-slate-500">
               Email
             </label>
             <input
+              id="contacto-email"
               name="email"
               value={formData.email}
               onChange={handleChange}
               className="w-full input-dark rounded-xl py-4 px-5"
               placeholder="email@ejemplo.com"
               type="email"
+              autoComplete="email"
               required
             />
           </div>
         </div>
 
         <div className="space-y-2">
-          <label className="text-xs font-black uppercase tracking-widest text-slate-500">
+          <label htmlFor="contacto-telefono" className="text-xs font-black uppercase tracking-widest text-slate-500">
             Teléfono
           </label>
           <input
+            id="contacto-telefono"
             name="telefono"
             value={formData.telefono}
             onChange={handleChange}
             className="w-full input-dark rounded-xl py-4 px-5"
             placeholder="+34 000 000 000"
             type="tel"
+            autoComplete="tel"
             required
           />
         </div>
 
         <div className="space-y-2">
-          <label className="text-xs font-black uppercase tracking-widest text-slate-500">
+          <label htmlFor="contacto-servicio" className="text-xs font-black uppercase tracking-widest text-slate-500">
             Servicio de interés
           </label>
           <select
+            id="contacto-servicio"
             name="servicio"
             value={formData.servicio}
             onChange={handleChange}
@@ -120,10 +127,11 @@ const ContactoForm = () => {
         </div>
 
         <div className="space-y-2">
-          <label className="text-xs font-black uppercase tracking-widest text-slate-500">
+          <label htmlFor="contacto-mensaje" className="text-xs font-black uppercase tracking-widest text-slate-500">
             Mensaje
           </label>
           <textarea
+            id="contacto-mensaje"
             name="mensaje"
             value={formData.mensaje}
             onChange={handleChange}

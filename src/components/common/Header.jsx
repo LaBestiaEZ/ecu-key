@@ -30,9 +30,9 @@ const Header = () => {
           <div className="size-12 text-primary">
             <img src={logo} alt="Ecu Key Murcia Logo" className="w-full h-full" />
           </div>
-          <h1 className="text-xl font-black uppercase tracking-tighter italic">
+          <p className="text-xl font-black uppercase tracking-tighter italic" aria-label="Ecu Key Murcia">
             Ecu Key <span className="text-primary">Murcia</span>
-          </h1>
+          </p>
         </Link>
 
         <nav className="hidden md:flex items-center gap-8">

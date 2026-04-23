@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
-const SEO = ({ title, description, keywords, canonical }) => {
+const SEO = ({ title, description, keywords, canonical, noIndex = false }) => {
   const location = useLocation();
   const baseUrl = 'https://www.ecu-key.es';
   
@@ -39,7 +39,12 @@ const SEO = ({ title, description, keywords, canonical }) => {
     // Update Open Graph URL
     document.querySelector('meta[property="og:url"]')?.setAttribute('content', canonicalUrl);
     document.querySelector('meta[name="twitter:url"]')?.setAttribute('content', canonicalUrl);
-  }, [title, description, keywords, canonical, location]);
+
+    // Update robots directives
+    const robotsContent = noIndex ? 'noindex, nofollow' : 'index, follow';
+    document.querySelector('meta[name="robots"]')?.setAttribute('content', robotsContent);
+    document.querySelector('meta[name="googlebot"]')?.setAttribute('content', robotsContent);
+  }, [title, description, keywords, canonical, location, noIndex]);
   
   return null;
 };
