@@ -42,6 +42,30 @@
       "destination": "/api/qr?id=:id"
     },
     {
+      "source": "/servicios",
+      "destination": "/servicios/index.html"
+    },
+    {
+      "source": "/servicios/reprogramacion-llaves",
+      "destination": "/servicios/reprogramacion-llaves/index.html"
+    },
+    {
+      "source": "/servicios/aumento-potencia",
+      "destination": "/servicios/aumento-potencia/index.html"
+    },
+    {
+      "source": "/servicios/sistemas-contaminacion",
+      "destination": "/servicios/sistemas-contaminacion/index.html"
+    },
+    {
+      "source": "/citas",
+      "destination": "/citas/index.html"
+    },
+    {
+      "source": "/contacto",
+      "destination": "/contacto/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

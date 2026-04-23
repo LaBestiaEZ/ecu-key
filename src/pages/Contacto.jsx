@@ -8,7 +8,7 @@ const Contacto = () => {
     <>
       <SEO 
         title="Contacto - Reprogramaciones ECU y Llaves 24/7 | Ecu Key Murcia"
-        description="Contacta con Ecu Key Murcia para reprogramacion ECU y llaves. Atencion por telefono, WhatsApp y email con respuesta rapida."
+        description="Contacta con Ecu Key Murcia para reprogramación ECU y llaves. Atención por teléfono, WhatsApp y email con respuesta rápida."
         keywords="contacto repro ECU Murcia, teléfono chip tuning, WhatsApp programación llaves, atención 24 horas Murcia"
       />
       <div className="relative flex min-h-screen flex-col overflow-x-hidden carbon-pattern">

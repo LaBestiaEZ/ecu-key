@@ -1,13 +1,31 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import prerender from '@prerenderer/rollup-plugin'
+import PuppeteerRenderer from '@prerenderer/renderer-puppeteer'
+import path from 'path'
 
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [
     react({
-      // Necesario para React 19+ con Vite 7+
       jsxRuntime: 'automatic',
-    })
+    }),
+    prerender({
+      staticDir: path.join(process.cwd(), 'dist'),
+      routes: [
+        '/',
+        '/servicios',
+        '/servicios/reprogramacion-llaves',
+        '/servicios/aumento-potencia',
+        '/servicios/sistemas-contaminacion',
+        '/citas',
+        '/contacto',
+      ],
+      renderer: new PuppeteerRenderer({
+        headless: true,
+        args: ['--no-sandbox', '--disable-setuid-sandbox'],
+        renderAfterTime: 300,
+      }),
+    }),
   ],
   build: {
     rollupOptions: {

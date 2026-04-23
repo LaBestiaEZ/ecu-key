@@ -9,7 +9,7 @@ const Citas = () => {
     <>
       <SEO 
         title="Reserva tu Cita Online - Reprogramación ECU y Llaves | Ecu Key Murcia"
-        description="Reserva tu cita online para reprogramacion ECU y llaves en Murcia con confirmacion rapida y horarios disponibles."
+        description="Reserva tu cita online para reprogramación ECU y llaves en Murcia con confirmación rápida y horarios disponibles."
         keywords="cita repro ECU Murcia, reserva online chip tuning, agendar cita programación llaves, booking reprogramación"
       />
       <div className="relative flex min-h-screen flex-col overflow-x-hidden carbon-pattern">

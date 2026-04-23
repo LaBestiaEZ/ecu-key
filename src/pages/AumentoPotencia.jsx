@@ -290,7 +290,7 @@ const AumentoPotencia = () => {
                 <div className="flex gap-4 justify-center flex-wrap">
                   <a href="/citas" className="inline-flex items-center gap-2 bg-primary hover:bg-red-700 text-white px-8 py-4 rounded-xl font-bold uppercase tracking-wider transition-all shadow-lg shadow-primary/30">
                     <span className="material-symbols-outlined">calendar_today</span>
-                    Reservar Cita
+                    Reservar Potenciación
                   </a>
                   <a href="/contacto" className="inline-flex items-center gap-2 border-2 border-primary text-primary hover:bg-primary hover:text-white px-8 py-4 rounded-xl font-bold uppercase tracking-wider transition-all">
                     <span className="material-symbols-outlined">call</span>

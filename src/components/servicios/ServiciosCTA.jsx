@@ -14,7 +14,7 @@ const ServiciosCTA = () => {
         <div className="flex flex-col sm:flex-row gap-6 justify-center">
           <Link to="/citas">
             <button className="bg-black hover:bg-zinc-900 text-white px-12 py-5 rounded font-black text-lg uppercase tracking-widest transition-all shadow-2xl">
-              Reserva tu Cita
+              Reserva Diagnóstico
             </button>
           </Link>
           <button onClick={handleGaleria} className="border-2 border-white hover:bg-white hover:text-primary text-white px-12 py-5 rounded font-black text-lg uppercase tracking-widest transition-all">

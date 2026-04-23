@@ -10,7 +10,7 @@ const Servicios = () => {
     <>
       <SEO 
         title="Servicios de Reprogramación ECU y Llaves | Ecu Key Murcia"
-        description="Servicios de reprogramacion ECU y llaves en Murcia: duplicado, apertura sin danos y optimizacion de motor con soporte profesional."
+        description="Servicios de reprogramación ECU y llaves en Murcia: duplicado, apertura sin daños y optimización de motor con soporte profesional."
         keywords="duplicado llaves coche Murcia, programación llaves, chip tuning, remapeo ECU, apertura coches, cerrajería técnica automotriz, optimización motor Murcia"
       />
       <div className="relative flex min-h-screen flex-col overflow-x-hidden">
@@ -23,13 +23,13 @@ const Servicios = () => {
                 Servicios especializados en Murcia
               </h2>
               <p className="max-w-3xl text-slate-600 dark:text-slate-300 text-lg leading-relaxed mb-4">
-                Trabajamos sobre diagnostico, programacion y optimizacion para ofrecer soluciones claras en reprogramacion ECU,
-                cerrajeria tecnica y sistemas de rendimiento. Cada servicio parte de una revision previa para definir el mejor
-                enfoque segun el estado del vehiculo, el uso previsto y el resultado que buscas.
+                Trabajamos sobre diagnóstico, programación y optimización para ofrecer soluciones claras en reprogramación ECU,
+                cerrajería técnica y sistemas de rendimiento. Cada servicio parte de una revisión previa para definir el mejor
+                enfoque según el estado del vehículo, el uso previsto y el resultado que buscas.
               </p>
               <p className="max-w-3xl text-slate-600 dark:text-slate-300 text-lg leading-relaxed">
-                Si necesitas una llave nueva, un mando duplicado o una mejora de respuesta del motor, aqui tienes una ruta de servicio
-                pensada para convertir la consulta en una cita rapida y bien cualificada.
+                Si necesitas una llave nueva, un mando duplicado o una mejora de respuesta del motor, aquí tienes una ruta de servicio
+                pensada para convertir la consulta en una cita rápida y bien cualificada.
               </p>
             </div>
           </section>
