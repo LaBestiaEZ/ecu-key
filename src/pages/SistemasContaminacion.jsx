@@ -21,6 +21,10 @@ const SistemasContaminacion = () => {
           
           <section className="py-12 px-6 mb-20">
             <div className="max-w-[1200px] mx-auto">
+              <p className="text-slate-600 dark:text-zinc-400 mb-8 max-w-3xl">
+                En Ecu Key Murcia realizamos repro ECU y soluciones anticontaminación para vehículos de competición,
+                con diagnóstico técnico y ajustes orientados a fiabilidad.
+              </p>
               
               {/* Aviso Legal */}
               <Card className="p-6 mb-12 bg-gradient-to-r from-yellow-500/10 to-transparent border-yellow-500/30">
@@ -356,11 +360,11 @@ const SistemasContaminacion = () => {
                 <div className="flex gap-4 justify-center flex-wrap">
                   <a href="/citas" className="inline-flex items-center gap-2 bg-primary hover:bg-red-700 text-white px-8 py-4 rounded-xl font-bold uppercase tracking-wider transition-all shadow-lg shadow-primary/30">
                     <span className="material-symbols-outlined">calendar_today</span>
-                    Reservar Cita
+                    Reservar Diagnóstico
                   </a>
                   <a href="/contacto" className="inline-flex items-center gap-2 border-2 border-primary text-primary hover:bg-primary hover:text-white px-8 py-4 rounded-xl font-bold uppercase tracking-wider transition-all">
                     <span className="material-symbols-outlined">call</span>
-                    Consultar Caso
+                    Hablar con un Técnico
                   </a>
                 </div>
               </Card>
