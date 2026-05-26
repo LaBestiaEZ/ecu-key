@@ -1,11 +1,13 @@
 import { Link, useLocation } from 'react-router-dom';
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import logo from '../../assets/logo.svg';
 import UserMenu from '../auth/UserMenu';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
+  const menuRef = useRef(null);
+  const buttonRef = useRef(null);
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -22,6 +24,23 @@ const Header = () => {
     }
     closeMenu();
   };
+
+  useEffect(() => {
+    const handleOutside = (event) => {
+      if (!isMenuOpen) return;
+      const target = event.target;
+      if (menuRef.current && menuRef.current.contains(target)) return;
+      if (buttonRef.current && buttonRef.current.contains(target)) return;
+      setIsMenuOpen(false);
+    };
+
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('touchstart', handleOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('touchstart', handleOutside);
+    };
+  }, [isMenuOpen]);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-background-dark/80 backdrop-blur-md px-6 md:px-20 py-4">
@@ -59,6 +78,7 @@ const Header = () => {
           className="md:hidden"
           onClick={toggleMenu}
           aria-label="Toggle menu"
+          ref={buttonRef}
         >
           <span className="material-symbols-outlined text-3xl">
             {isMenuOpen ? 'close' : 'menu'}
@@ -67,7 +87,7 @@ const Header = () => {
       </div>
 
       {/* Mobile Menu */}
-      <nav className={`
+      <nav ref={menuRef} className={`
         md:hidden 
         absolute left-0 right-0 top-full
         bg-background-dark/95 backdrop-blur-md

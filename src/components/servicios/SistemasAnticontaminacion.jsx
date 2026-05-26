@@ -14,8 +14,8 @@ const SistemasAnticontaminacion = () => {
 
       <div className="max-w-[1200px] mx-auto relative z-10">
         <div className="mb-16">
-          <h2 className="text-4xl md:text-6xl font-black italic uppercase tracking-tighter mb-4">
-            Sistemas <span className="text-primary">Anticontaminación</span>
+          <h2 className="text-3xl sm:text-4xl md:text-6xl font-black italic uppercase tracking-tight md:tracking-tighter leading-tight mb-4 break-words whitespace-normal">
+            Sistemas <span className="text-primary inline-block whitespace-normal">Anticontaminación</span>
           </h2>
           <div className="flex items-center gap-4 text-primary font-bold uppercase tracking-widest text-sm italic">
             <span>DPF/FAP</span>

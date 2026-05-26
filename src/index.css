@@ -27,7 +27,7 @@ body {
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #f20d0d;
+  background: #ed0d0d;
   border-radius: 10px;
 }
 
@@ -68,7 +68,7 @@ body {
 
   .white-key-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 20px 40px rgba(242, 13, 13, 0.15);
+    box-shadow: 0 20px 40px rgba(237, 13, 13, 0.15);
   }
 
   .section-fade {

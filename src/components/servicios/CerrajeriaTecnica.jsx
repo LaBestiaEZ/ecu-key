@@ -28,8 +28,8 @@ const CerrajeriaTecnica = () => {
       <div className="max-w-[1200px] mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-20">
           <div className="max-w-2xl">
-            <h2 className="text-4xl md:text-6xl font-black italic uppercase tracking-tighter mb-4">
-              Cerrajería <span className="text-primary">Técnica</span>
+            <h2 className="text-3xl sm:text-4xl md:text-6xl font-black italic uppercase tracking-tight md:tracking-tighter leading-tight mb-4 break-words whitespace-normal">
+              Cerrajería <span className="text-primary inline-block whitespace-normal">Técnica</span>
             </h2>
             <p className="text-slate-400 text-lg">
               Soluciones de seguridad avanzada con precisión de concesionario y acabados de lujo.

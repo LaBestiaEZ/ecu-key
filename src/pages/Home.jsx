@@ -16,11 +16,12 @@ const Home = () => {
       <div className="relative flex min-h-screen flex-col overflow-x-hidden">
         <main className="flex-1">
           <Hero />
-          <ServiciosLlaves />
-          <Reprogramacion />
           <ServiciosDestacados />
+          {/* <ServiciosLlaves />
+          <Reprogramacion /> */}
+          
           <PorQueElegir />
-          <section className="py-24 px-6 bg-[#0a0a0a] relative overflow-hidden section-fade" aria-labelledby="seo-home-faq-title">
+          {/* <section className="py-24 px-6 bg-[#0a0a0a] relative overflow-hidden section-fade" aria-labelledby="seo-home-faq-title">
             <div className="max-w-[1200px] mx-auto bg-white dark:bg-card-dark border border-zinc-200 dark:border-border-dark rounded-3xl p-8 md:p-12">
               <h2 id="seo-home-faq-title" className="text-2xl md:text-3xl font-black mb-6">
                 Reprogramación ECU y Llaves de Coche en Murcia: Preguntas Frecuentes
@@ -46,7 +47,7 @@ const Home = () => {
                 con llaves, arranque y rendimiento del motor.
               </p>
             </div>
-          </section>
+          </section> */}
           <script type="application/ld+json">
             {`{
               "@context": "https://schema.org",

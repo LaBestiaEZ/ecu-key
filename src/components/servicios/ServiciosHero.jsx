@@ -13,9 +13,10 @@ const ServiciosHero = () => {
             Elite Automotive Solutions
           </span>
         </div>
-        <h1 className="text-5xl md:text-8xl font-black italic uppercase tracking-tighter leading-none hero-text-shadow">
-          Servicios de <br />
-          <span className="text-primary">Alto Rendimiento</span>
+        <h1 className="text-3xl sm:text-5xl md:text-8xl font-black italic uppercase tracking-tight md:tracking-tighter leading-tight hero-text-shadow break-words whitespace-normal text-white">
+          Servicios de
+          <br />
+          <span className="text-primary inline-block whitespace-normal">Alto Rendimiento</span>
         </h1>
       </div>
       <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-background-dark to-transparent"></div>

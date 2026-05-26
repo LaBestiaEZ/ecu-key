@@ -3,6 +3,7 @@ import { AuthProvider } from './context/AuthContext';
 import Header from './components/common/Header';
 import Footer from './components/common/Footer';
 import ScrollToTop from './components/common/ScrollToTop';
+import ContactFloating from './components/common/ContactFloating';
 import Home from './pages/Home';
 import Citas from './pages/Citas';
 import MiPanel from './pages/MiPanel';
@@ -30,6 +31,7 @@ function App() {
             <Route path="/contacto" element={<Contacto />} />
           </Routes>
           <Footer />
+          <ContactFloating />
         </div>
       </Router>
     </AuthProvider>

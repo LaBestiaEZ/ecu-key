@@ -8,7 +8,7 @@ const ServiciosCTA = () => {
   return (
     <section className="py-20 px-6 bg-primary">
       <div className="max-w-[1200px] mx-auto text-center">
-        <h2 className="text-3xl md:text-5xl font-black italic uppercase tracking-tighter mb-8 text-white">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-black italic uppercase tracking-tight md:tracking-tighter leading-tight mb-8 text-white break-words whitespace-normal">
           ¿Listo para elevar el rendimiento de tu vehículo?
         </h2>
         <div className="flex flex-col sm:flex-row gap-6 justify-center">

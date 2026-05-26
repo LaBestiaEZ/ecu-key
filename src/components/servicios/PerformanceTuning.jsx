@@ -14,8 +14,8 @@ const PerformanceTuning = () => {
 
       <div className="max-w-[1200px] mx-auto relative z-10">
         <div className="mb-16">
-          <h2 className="text-4xl md:text-6xl font-black italic uppercase tracking-tighter mb-4">
-            Performance <span className="text-primary">Tuning</span>
+          <h2 className="text-3xl sm:text-4xl md:text-6xl font-black italic uppercase tracking-tight md:tracking-tighter leading-tight mb-4 break-words whitespace-normal">
+            Performance <span className="text-primary inline-block whitespace-normal">Tuning</span>
           </h2>
           <div className="flex items-center gap-4 text-primary font-bold uppercase tracking-widest text-sm italic">
             <span>Stage 1</span>
@@ -108,8 +108,8 @@ const PerformanceTuning = () => {
                       <stop offset="100%" style={{ stopColor: '#64748b', stopOpacity: 0 }} />
                     </linearGradient>
                     <linearGradient id="tunedGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" style={{ stopColor: '#f20d0d', stopOpacity: 0.4 }} />
-                      <stop offset="100%" style={{ stopColor: '#f20d0d', stopOpacity: 0 }} />
+                      <stop offset="0%" style={{ stopColor: '#ed0d0d', stopOpacity: 0.4 }} />
+                      <stop offset="100%" style={{ stopColor: '#ed0d0d', stopOpacity: 0 }} />
                     </linearGradient>
                   </defs>
                   
@@ -197,10 +197,10 @@ const PerformanceTuning = () => {
                         <path
                           d={tunedCvPath}
                           fill="none"
-                          stroke="#f20d0d"
+                          stroke="#ed0d0d"
                           strokeWidth="0.4"
                           vectorEffect="non-scaling-stroke"
-                          className="drop-shadow-[0_0_8px_rgba(242,13,13,0.6)]"
+                          className="drop-shadow-[0_0_8px_rgba(237,13,13,0.6)]"
                         />
                         
                         {/* Línea stock Par (punteada) */}
@@ -235,8 +235,8 @@ const PerformanceTuning = () => {
                               cx={x}
                               cy={y}
                               r="0.4"
-                              fill="#f20d0d"
-                              className="drop-shadow-[0_0_4px_rgba(242,13,13,0.8)]"
+                              fill="#ed0d0d"
+                              className="drop-shadow-[0_0_4px_rgba(237,13,13,0.8)]"
                             />
                           );
                         })}

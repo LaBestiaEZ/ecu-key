@@ -1,6 +1,7 @@
 import SEO from '../components/common/SEO';
 import PageHero from '../components/common/PageHero';
 import Card from '../components/common/Card';
+import KeyChecker from '../components/common/KeyChecker';
 
 const Reprogramacion = () => {
   return (
@@ -14,7 +15,7 @@ const Reprogramacion = () => {
         <main className="flex-1">
           <PageHero 
             badge="Servicios de Cerrajería Técnica"
-            title="REPROGRAMACIÓN DE"
+            title="PROGRAMACIÓN DE"
             titleHighlight="LLAVES"
             description="Programación y duplicado profesional de llaves de coche con tecnología de última generación"
           />
@@ -99,6 +100,8 @@ const Reprogramacion = () => {
                       </div>
                     </div>
                   </Card>
+
+                  <KeyChecker />
                 </div>
 
                 {/* Columna derecha - Info adicional */}
