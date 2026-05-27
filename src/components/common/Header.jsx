@@ -43,10 +43,7 @@ const Header = () => {
   }, [isMenuOpen]);
 
   return (
-    <header
-      className="sticky top-0 z-50 w-full border-b border-white/10 bg-background-dark/80 backdrop-blur-md px-6 md:px-20 py-4"
-      style={{ paddingTop: 'env(safe-area-inset-top)', WebkitPaddingTop: 'env(safe-area-inset-top)' }}
-    >
+    <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-background-dark/80 backdrop-blur-md px-6 md:px-20 py-4">
       <div className="max-w-[1200px] mx-auto flex items-center justify-between">
         <Link to="/" className="flex items-center gap-3">
           <div className="size-12 text-primary">
