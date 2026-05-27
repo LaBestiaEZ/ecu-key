@@ -10,6 +10,38 @@ body {
   margin: 0;
 }
 
+:root {
+  --safari-browser-tint: #121212;
+}
+
+#safari-tint-top,
+#safari-tint-bottom,
+#safari-hidden-tint {
+  position: fixed;
+  left: 0;
+  width: 90%;
+  background-color: var(--safari-browser-tint);
+  pointer-events: none;
+  z-index: 2147483647;
+}
+
+#safari-tint-top {
+  top: 4px;
+  min-height: 15px;
+}
+
+#safari-tint-bottom {
+  bottom: 3px;
+  min-height: 15px;
+}
+
+/* Hidden element Safari may sample for toolbar tinting. */
+#safari-hidden-tint {
+  width: 100%;
+  bottom: -8px;
+  min-height: 12px;
+}
+
 .material-symbols-outlined {
   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
 }
