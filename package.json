@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "prebuild": "node scripts/convert-images.js",
     "build": "vite build",
+    "postinstall": "node scripts/convert-images.js || true",
     "images:convert": "node scripts/convert-images.js",
     "lint": "eslint .",
     "preview": "vite preview"
