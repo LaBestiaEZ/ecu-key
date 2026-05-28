@@ -99,9 +99,8 @@ const Footer = () => {
                 </div>
             </div>
             
-            <div className="max-w-[1200px] mx-auto mt-10 pt-8 border-t border-white/5 flex items-center text-xs font-bold text-slate-400 uppercase ">
-                <p className="text-center w-full">© 2026 | ECU-KEY | TODOS LOS DERECHOS RESERVADOS
-                </p>
+            <div className="max-w-[1200px] mx-auto mt-10 pt-8 border-t border-white/5 flex items-center text-slate-400 uppercase ">
+                <p className="text-center w-full text-[11px] md:text-xs leading-tight whitespace-nowrap">© 2026 | ECU-KEY | TODOS LOS DERECHOS RESERVADOS</p>
             </div>
         </footer>
   );
