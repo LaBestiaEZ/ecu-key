@@ -43,7 +43,7 @@ const Header = () => {
   }, [isMenuOpen]);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-background-dark/80 backdrop-blur-md px-6 md:px-20 py-4">
+    <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-background-dark px-6 md:px-20 py-4 md:bg-background-dark/80 md:backdrop-blur-md">
       <div className="max-w-[1200px] mx-auto flex items-center justify-between">
         <Link to="/" className="flex items-center gap-3">
           <div className="size-12 text-primary">
@@ -90,7 +90,7 @@ const Header = () => {
       <nav ref={menuRef} className={`
         md:hidden 
         absolute left-0 right-0 top-full
-        bg-background-dark/95 backdrop-blur-md
+        bg-background-dark md:bg-background-dark/95 md:backdrop-blur-md
         border-b border-white/10
         transition-all duration-300 ease-in-out
         ${isMenuOpen ? 'max-h-64 opacity-100' : 'max-h-0 opacity-0 overflow-hidden'}

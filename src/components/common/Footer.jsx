@@ -2,7 +2,7 @@ import logo from '../../assets/logo.svg';
 
 const Footer = () => {
   return (
-    <footer className="bg-black py-16 px-6" id="contacto">
+    <footer className="bg-black pt-16 pb-5 md:pt-16 md:pb-10 px-6" id="contacto">
             <div className="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
                 <div className="col-span-1 md:col-span-2 space-y-6">
                     <div className="flex items-center gap-3">
@@ -76,23 +76,32 @@ const Footer = () => {
                        ></iframe>
                     </div>
                 </div>
-                <div className="space-y-4">
-                    <h4 className="font-black uppercase tracking-widest text-sm text-primary">Horario</h4>
-                    <ul className="text-slate-300 space-y-2">
-                        <li className="flex justify-between"><span>Lun - Jue:</span> <span>08:00 - 20:00</span></li>
-                        <li className="flex justify-between"><span>Vie - Sáb:</span> <span>08:00 - 17:00</span></li>
-                        <li className="flex justify-between"><span>Dom:</span> <span className="text-primary/50">Cerrado</span>
-                        </li>
-                    </ul>
+                <div className="space-y-4 gap-4 flex flex-col">
+                    <div>
+                        <h4 className="font-black uppercase tracking-widest text-sm text-primary mb-4">Horario</h4>
+                        <ul className="text-slate-300 space-y-1">
+                            <li className="flex justify-between"><span>Lun - Jue:</span> <span>08:00 - 20:00</span></li>
+                            <li className="flex justify-between"><span>Vie - Sáb:</span> <span>08:00 - 17:00</span></li>
+                            <li className="flex justify-between"><span>Dom:</span> <span className="text-primary/90">Cerrado</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                         <h4 className="font-black uppercase tracking-widest text-sm text-primary mb-4">Información</h4>
+                        <ul className="text-slate-300 space-y-1">
+                            <li><a className="hover:text-primary transition-colors" href="#">Aviso legal</a></li>
+                            <li><a className="hover:text-primary transition-colors" href="#">Política de privacidad</a></li>
+                            <li><a className="hover:text-primary transition-colors" href="#">Política de cookies</a></li>
+                            <li><a className="hover:text-primary transition-colors" href="#">Gestionar consentimiento</a></li>
+                        </ul>
+                    </div>
                 </div>
             </div>
-            <div
-                className="max-w-[1200px] mx-auto mt-16 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-bold text-slate-400 uppercase tracking-widest">
-                <p>© 2026 ECU KEY MURCIA. TODOS LOS DERECHOS RESERVADOS.</p>
-                <div className="flex gap-6">
-                    <a className="hover:text-primary transition-colors" href="#">Política de Privacidad</a>
-                    <a className="hover:text-primary transition-colors" href="#">Términos de Servicio</a>
-                </div>
+            
+            <div className="max-w-[1200px] mx-auto mt-10 pt-8 border-t border-white/5 flex items-center text-xs font-bold text-slate-400 uppercase ">
+                <p className="text-center w-full">© 2026 | ECU-KEY | TODOS LOS DERECHOS RESERVADOS
+                </p>
             </div>
         </footer>
   );
