@@ -47,10 +47,10 @@ const Header = () => {
       <div className="max-w-[1200px] mx-auto flex items-center justify-between">
         <Link to="/" className="flex items-center gap-3">
           <div className="size-12 text-primary">
-            <img src={logo} alt="Ecu Key Murcia Logo" className="w-full h-full" />
+            <img src={logo} alt="Ecu Key Logo" className="w-full h-full" />
           </div>
-          <p className="text-xl font-black uppercase tracking-tighter italic" aria-label="Ecu Key Murcia">
-            Ecu Key <span className="text-primary">Murcia</span>
+          <p className="text-3xl font-black uppercase tracking-tighter " aria-label="Ecu Key Murcia">
+            Ecu <span className="text-primary">Key</span>
           </p>
         </Link>
 

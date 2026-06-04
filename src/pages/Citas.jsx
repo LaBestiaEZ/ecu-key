@@ -1,4 +1,4 @@
-import CitasHero from '../components/citas/CitasHero';
+import PageHero from '../components/common/PageHero';
 import CitasGarantia from '../components/citas/CitasGarantia';
 import CitasOpiniones from '../components/citas/CitasOpiniones';
 import { CalendarioCitas } from '../components/citas/CitasComponents';
@@ -14,7 +14,12 @@ const Citas = () => {
       />
       <div className="relative flex min-h-screen flex-col overflow-x-hidden carbon-pattern">
       <main className="flex-1 max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8 w-full">
-        <CitasHero />
+        <PageHero
+          badge="Sistema de Reservas Online"
+          title="RESERVA TU"
+          titleHighlight="CITA ONLINE"
+          description="Gestiona tu servicio de cerrajería de automoción o reprogramación en tres sencillos pasos."
+        />
         
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Columna izquierda en desktop */}

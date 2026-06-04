@@ -1,26 +1,34 @@
 const ServiciosHero = () => {
   return (
-    <section className="relative min-h-[60vh] flex items-center justify-center pt-20 overflow-hidden">
+    <section className="relative min-h-[20vh] md:min-h-[40vh] flex items-center justify-center overflow-hidden">
       <div 
         className="absolute inset-0 bg-cover bg-center" 
         style={{
-          backgroundImage: "linear-gradient(rgba(0,0,0,0.7), rgba(10,10,10,1)), url('https://lh3.googleusercontent.com/aida-public/AB6AXuAURejaKaoreF48VWb-e1I86GLEa2mQxERmOfVXN3rDcbsscV412E5tU4j5XBOCpNc_DDjVyT4kbF_0hPP0eI_9ut3RvtQYrv-EpvcbooovHV8NQOnbFGxR6gnAxNbKodDV2r5Xs4nGPUluyT5yXQi7hRtN_wKaA7__EKTlQHXwp7hlbTs3rh4y50Cp3i0KBCKwVChwt7TWZKr78bpWow2ysQtkkvFnuCSefr_NJG7mDbvdVKVeoeMwx-oQzgfKwhn7TplrQKTniYFU')"
+          backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuAURejaKaoreF48VWb-e1I86GLEa2mQxERmOfVXN3rDcbsscV412E5tU4j5XBOCpNc_DDjVyT4kbF_0hPP0eI_9ut3RvtQYrv-EpvcbooovHV8NQOnbFGxR6gnAxNbKodDV2r5Xs4nGPUluyT5yXQi7hRtN_wKaA7__EKTlQHXwp7hlbTs3rh4y50Cp3i0KBCKwVChwt7TWZKr78bpWow2ysQtkkvFnuCSefr_NJG7mDbvdVKVeoeMwx-oQzgfKwhn7TplrQKTniYFU')"
         }}
       ></div>
-      <div className="relative z-10 text-center px-6">
-        <div className="inline-block bg-primary px-4 py-1 mb-6">
-          <span className="text-[10px] font-black uppercase tracking-[0.3em] text-white italic">
-            Elite Automotive Solutions
-          </span>
+      <div className="absolute inset-0" style={{ background: 'linear-gradient(rgba(18, 18, 18, 0.4) 0%, rgba(18, 18, 18, 0.95) 100%)' }} aria-hidden="true" />
+      
+      <div className="relative z-10 max-w-[1200px] px-6 w-full grid md:grid-cols-2 gap-12">
+        <div className="space-y-6 text-center md:text-left">
+          
+          <h1 className="text-4xl md:text-7xl font-black italic uppercase tracking-tighter leading-[0.9] text-white break-words">
+            Nuestros <span className="text-primary">Servicios</span>
+          </h1>
+          
+          
         </div>
-        <h1 className="text-3xl sm:text-5xl md:text-8xl font-black italic uppercase tracking-tight md:tracking-tighter leading-tight hero-text-shadow break-words whitespace-normal text-white">
-          Servicios de
-          <br />
-          <span className="text-primary inline-block whitespace-normal">Alto Rendimiento</span>
-        </h1>
+        
+        <div className="hidden md:flex items-center justify-center relative">
+          <div className="relative z-10 transform hover:scale-105 transition-transform duration-500">
+            
+          </div>
+        </div>
       </div>
-      <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-background-dark to-transparent"></div>
+      
+      <div className="absolute bottom-0 right-0 w-1/3 h-1 bg-primary transform -skew-x-12 translate-y-1/2 opacity-50"></div>
     </section>
+    
   );
 };
 

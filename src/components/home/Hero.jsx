@@ -15,24 +15,24 @@ const Hero = () => {
       </picture>
       <div className="absolute inset-0" style={{ background: 'linear-gradient(rgba(18, 18, 18, 0.4) 0%, rgba(18, 18, 18, 0.95) 100%)' }} aria-hidden="true" />
       
-      <div className="relative z-10 max-w-[1200px] px-6 w-full grid md:grid-cols-2 gap-12 items-center">
+      <div className="relative z-10 max-w-[1200px] px-6 w-full grid md:grid-cols-2 gap-12">
         <div className="space-y-6 text-center md:text-left">
           
           <h1 className="text-4xl md:text-7xl font-black italic uppercase tracking-tighter leading-[0.9] text-white break-words">
             Seguridad &amp; <span className="text-primary">Potencia</span>
           </h1>
-          <p className="text-base md:text-xl text-slate-300 font-light max-w-xl leading-relaxed mx-auto md:mx-0 break-words">
+          <p className="text-base w-4/5 md:text-xl text-white font-light max-w-xl leading-relaxed mx-auto md:mx-0 break-words">
             Especialistas en reprogramación de centralitas y cerrajería automotriz. Repros a medida y duplicado de llaves con tecnología de concesionario.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 pt-6 justify-center md:justify-start">
-            <Link to="/contacto">
+            <Link to="/servicios">
               <button className="bg-primary hover:bg-red-700 text-white px-10 py-4 rounded-lg font-black text-base uppercase tracking-widest transition-all shadow-xl shadow-primary/30">
-                Contacto
+                Ver Servicios
               </button>
             </Link>
-            <Link to="/servicios">
+            <Link to="/contacto">
               <button className="border border-white/20 hover:bg-white/10 text-white px-10 py-4 rounded-lg font-black text-base uppercase tracking-widest transition-all backdrop-blur-sm">
-                Ver Servicios
+                Contacto
               </button>
             </Link>
           </div>

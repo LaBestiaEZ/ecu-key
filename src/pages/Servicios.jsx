@@ -17,22 +17,7 @@ const Servicios = () => {
         <main className="flex-1">
           <ServiciosHero />
 
-          <section className="px-6 py-12">
-            <div className="max-w-[1200px] mx-auto">
-              <h2 className="text-3xl md:text-4xl font-black uppercase italic tracking-tighter mb-4">
-                Servicios especializados en Murcia
-              </h2>
-              <p className="max-w-3xl text-slate-600 dark:text-slate-300 text-lg leading-relaxed mb-4">
-                Trabajamos sobre diagnóstico, programación y optimización para ofrecer soluciones claras en reprogramación ECU,
-                cerrajería técnica y sistemas de rendimiento. Cada servicio parte de una revisión previa para definir el mejor
-                enfoque según el estado del vehículo, el uso previsto y el resultado que buscas.
-              </p>
-              <p className="max-w-3xl text-slate-600 dark:text-slate-300 text-lg leading-relaxed">
-                Si necesitas una llave nueva, un mando duplicado o una mejora de respuesta del motor, aquí tienes una ruta de servicio
-                pensada para convertir la consulta en una cita rápida y bien cualificada.
-              </p>
-            </div>
-          </section>
+          
 
           <section aria-labelledby="servicios-performance-heading">
             <h2 id="servicios-performance-heading" className="sr-only">Servicios de rendimiento y reprogramación</h2>
